@@ -1,0 +1,648 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"brand-watermark-clip\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#brand-watermark-clip",
+        "dataAttributes": {},
+        "sourceFile": "D:\\AntiGravProj\\engWithAIclips\\episode-17\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"brand-watermark-clip\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"dlg-vid2\"> has data-start=\"3.4\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#dlg-vid2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\AntiGravProj\\engWithAIclips\\episode-17\\compositions\\dialogue.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"3.4\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#hook-badge-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 261.25,
+          "y": 210,
+          "width": 439.5,
+          "height": 47
+        },
+        "time": 1.344,
+        "rect": {
+          "left": 261.25,
+          "top": 210,
+          "right": 700.75,
+          "bottom": 257,
+          "width": 439.5,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "⏱️ چالش ۲ ثانیه‌ای | مهمونی فامیلی",
+        "message": "<div> \"⏱️ چالش ۲ ثانیه‌ای | مهمونی فامیلی\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.344,
+        "lastSeen": 4.033,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.344,
+          4.033
+        ]
+      },
+      {
+        "selector": "#hook-title-txt",
+        "dataAttributes": {
+          "data-var-text": "hookTitle"
+        },
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 170.03,
+          "y": 286,
+          "width": 621.92,
+          "height": 149.63
+        },
+        "time": 1.344,
+        "rect": {
+          "left": 170.03,
+          "top": 286,
+          "right": 791.95,
+          "bottom": 435.63,
+          "width": 621.92,
+          "height": 149.63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "تو مهمونی پرسیدن «کی ازدواج می‌کنی؟»",
+        "message": "<h1> \"تو مهمونی پرسیدن «کی ازدواج می‌کنی؟»\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.344,
+        "lastSeen": 4.033,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.344,
+          4.033
+        ]
+      },
+      {
+        "selector": "div.brand-watermark > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-var-text": "brandHandle"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 397.41,
+          "y": 1254,
+          "width": 187.17,
+          "height": 38
+        },
+        "time": 1.344,
+        "rect": {
+          "left": 397.41,
+          "top": 1254,
+          "right": 584.58,
+          "bottom": 1292,
+          "width": 187.17,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "@english.ba.clip",
+        "message": "<span> \"@english.ba.clip\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.344,
+        "lastSeen": 22.856,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.344,
+          4.033,
+          6.722,
+          9.411,
+          12.1,
+          14.789,
+          17.478,
+          20.167,
+          22.856
+        ]
+      },
+      {
+        "selector": "div.speaker-pill.speaker-arya",
+        "dataAttributes": {},
+        "sourceFile": "compositions/dialogue.html",
+        "bbox": {
+          "x": 367.36,
+          "y": 221,
+          "width": 176.27,
+          "height": 47
+        },
+        "time": 6.722,
+        "rect": {
+          "left": 367.36,
+          "top": 221,
+          "right": 543.63,
+          "bottom": 268,
+          "width": 176.27,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "🧑 آریا (Arya)",
+        "message": "<div> \"🧑 آریا (Arya)\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.722,
+        "lastSeen": 6.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.722
+        ]
+      },
+      {
+        "selector": "div.speaker-pill.speaker-sara",
+        "dataAttributes": {},
+        "sourceFile": "compositions/dialogue.html",
+        "bbox": {
+          "x": 361.91,
+          "y": 221,
+          "width": 187.17,
+          "height": 47
+        },
+        "time": 9.411,
+        "rect": {
+          "left": 361.91,
+          "top": 221,
+          "right": 549.08,
+          "bottom": 268,
+          "width": 187.17,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "👩 سارا (Sara)",
+        "message": "<div> \"👩 سارا (Sara)\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.411,
+        "lastSeen": 9.411,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.411
+        ]
+      },
+      {
+        "selector": "div.bd-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/breakdown.html",
+        "bbox": {
+          "x": 319.36,
+          "y": 236,
+          "width": 323.27,
+          "height": 50
+        },
+        "time": 12.1,
+        "rect": {
+          "left": 319.36,
+          "top": 236,
+          "right": 642.63,
+          "bottom": 286,
+          "width": 323.27,
+          "height": 50
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✨ جواب نیتیو و خونسرد",
+        "message": "<div> \"✨ جواب نیتیو و خونسرد\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.1,
+        "lastSeen": 17.478,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          12.1,
+          14.789,
+          17.478
+        ]
+      },
+      {
+        "selector": "#bd-idiom-txt",
+        "dataAttributes": {
+          "data-var-text": "idiom"
+        },
+        "sourceFile": "compositions/breakdown.html",
+        "bbox": {
+          "x": 110.9,
+          "y": 361.35,
+          "width": 740.19,
+          "height": 147.15
+        },
+        "time": 12.1,
+        "rect": {
+          "left": 110.9,
+          "top": 361.35,
+          "right": 851.09,
+          "bottom": 508.5,
+          "width": 740.19,
+          "height": 147.15
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "I'll cross that bridge when I come to it!",
+        "message": "<div> \"I'll cross that bridge when I come to it!\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.1,
+        "lastSeen": 17.478,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          12.1,
+          14.789,
+          17.478
+        ]
+      },
+      {
+        "selector": "#bd-tip-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/breakdown.html",
+        "bbox": {
+          "x": 127.33,
+          "y": 823.38,
+          "width": 707.33,
+          "height": 98
+        },
+        "time": 14.789,
+        "rect": {
+          "left": 127.33,
+          "top": 823.38,
+          "right": 834.66,
+          "bottom": 921.38,
+          "width": 707.33,
+          "height": 98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "💡 جواب مودبانه و باحال برای وقتی که نمی‌خوای از",
+        "message": "<div> \"💡 جواب مودبانه و باحال برای وقتی که نمی‌خوای از\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.789,
+        "lastSeen": 17.478,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.789,
+          17.478
+        ]
+      },
+      {
+        "selector": "div.ex-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/example.html",
+        "bbox": {
+          "x": 287,
+          "y": 247,
+          "width": 388,
+          "height": 59
+        },
+        "time": 20.167,
+        "rect": {
+          "left": 287,
+          "top": 247,
+          "right": 675,
+          "bottom": 306,
+          "width": 388,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "📝 یه مثال کاربردی دیگه:",
+        "message": "<div> \"📝 یه مثال کاربردی دیگه:\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.167,
+        "lastSeen": 22.856,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20.167,
+          22.856
+        ]
+      },
+      {
+        "selector": "div.ex-en",
+        "dataAttributes": {},
+        "sourceFile": "compositions/example.html",
+        "bbox": {
+          "x": 116.16,
+          "y": 378,
+          "width": 729.67,
+          "height": 114.09
+        },
+        "time": 20.167,
+        "rect": {
+          "left": 116.16,
+          "top": 378,
+          "right": 845.83,
+          "bottom": 492.09,
+          "width": 729.67,
+          "height": 114.09
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“What if the job gets harder? I'll when I come t",
+        "message": "<div> \"“What if the job gets harder? I'll when I come t\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.167,
+        "lastSeen": 22.856,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20.167,
+          22.856
+        ]
+      }
+    ],
+    "duration": 24.2,
+    "samples": [
+      1.344,
+      4.033,
+      6.722,
+      9.411,
+      12.1,
+      14.789,
+      17.478,
+      20.167,
+      22.856
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.344,
+      6.722,
+      12.1,
+      17.478,
+      22.856
+    ],
+    "checked": 24,
+    "passed": 24
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"@english.ba.clip\" renders at 24 px for 24.20 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "@english.ba.clip",
+        "selector": "div.brand-watermark > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 397.41,
+          "y": 1254,
+          "width": 187.17,
+          "height": 38
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 24.2,
+        "elements": [
+          {
+            "selector": "div.brand-watermark > span:nth-of-type(2)",
+            "text": "@english.ba.clip",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 24.2
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✨ جواب نیتیو 👇\" (2 words) is on screen 0.37 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "✨ جواب نیتیو 👇",
+        "selector": "#cd-go-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 243.88,
+          "y": 528.33,
+          "width": 306.41999999999996,
+          "height": 61.950000000000045
+        },
+        "time": 4.436,
+        "words": 2,
+        "seconds": 0.366,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 4.116,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.241,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.366,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.491,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 4.615,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 4.74,
+            "opacity": 1,
+            "heightPx": 62
+          },
+          {
+            "time": 4.865,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.99,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.114,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"💬 از تو هم تو مهمونی می‌پرسن؟ بنویس «آره» یا «نه»! 👇\" (11 words) is on screen 2.80 s (±0.01 s), under the 2.85 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "💬 از تو هم تو مهمونی می‌پرسن؟ بنویس «آره» یا «نه»! 👇",
+        "selector": "#ex-cta-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/example.html",
+        "bbox": {
+          "x": 113.49,
+          "y": 658.82,
+          "width": 735.02,
+          "height": 49.92999999999995
+        },
+        "time": 21.401,
+        "words": 11,
+        "seconds": 2.803,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 21.081,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.206,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.331,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.456,
+            "opacity": 0.88,
+            "heightPx": 50
+          },
+          {
+            "time": 21.58,
+            "opacity": 1,
+            "heightPx": 52
+          },
+          {
+            "time": 21.705,
+            "opacity": 1,
+            "heightPx": 50
+          },
+          {
+            "time": 21.83,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 23.701,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 23.826,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 23.951,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 24.075,
+            "opacity": 1,
+            "heightPx": 49
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 194
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

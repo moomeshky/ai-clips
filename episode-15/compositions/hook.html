@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Vazirmatn", sans-serif; background: #120d0a; }
+    .hook-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hook-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,10,8,0.88) 0%, rgba(14,10,8,0.56) 42%, rgba(14,10,8,0.12) 68%, rgba(14,10,8,0.45) 100%);
+    }
+    .hook-band {
+      position: absolute; top: 195px; left: 72px; right: 190px;
+      display: flex; flex-direction: column; align-items: center; gap: 24px; direction: rtl; text-align: center;
+    }
+    .hook-badge {
+      background: rgba(255, 183, 3, 0.2); border: 2px solid #ffb703; color: #ffd166;
+      font-size: 32px; font-weight: 800; padding: 12px 30px; border-radius: 999px;
+    }
+    .hook-title { color: #fffaf3; font-size: 54px; font-weight: 800; line-height: 1.32; text-shadow: 0 6px 24px rgba(0,0,0,0.7); }
+    .countdown-area { position: relative; width: 220px; height: 220px; display: grid; place-items: center; margin-top: 8px; }
+    .cd-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: rgba(18, 13, 10, 0.78); border: 8px solid #ffb703;
+      box-shadow: 0 16px 40px rgba(255, 183, 3, 0.35);
+      display: grid; place-items: center;
+    }
+    .cd-num { font-size: 112px; font-weight: 800; color: #ffb703; line-height: 1; }
+    .cd-go {
+      background: #2ec4b6; color: #081c15; font-size: 40px; font-weight: 800;
+      padding: 18px 42px; border-radius: 999px; box-shadow: 0 14px 32px rgba(46, 196, 182, 0.45);
+      white-space: nowrap;
+    }
+    .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,0.5) 0%, rgba(255,183,3,0) 70%); pointer-events: none; }
+    .b1 { width: 120px; height: 120px; top: 380px; left: 90px; }
+    .b2 { width: 90px; height: 90px; top: 620px; right: 140px; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <img id="hook-bg-img" class="hook-bg" src="assets/images/minds_hook.jpg" alt="" data-layout-allow-overflow />
+    <div class="hook-scrim"></div>
+    <div id="hk-b1" class="bokeh b1"></div>
+    <div id="hk-b2" class="bokeh b2"></div>
+
+    <div class="hook-band">
+      <div id="hook-badge-box" class="hook-badge">⏱️ چالش ۳ ثانیه‌ای | سطح مبتدی</div>
+      <h1 id="hook-title-txt" class="hook-title" data-var-text="hookTitle">وقتی با دوستت هم‌فکری چی میگی؟</h1>
+
+      <div class="countdown-area">
+        <div id="cd-3-clip" class="clip" data-start="5.3" data-duration="1.0">
+          <div id="cd-3-box" class="cd-ring"><span class="cd-num">۳</span></div>
+        </div>
+        <div id="cd-2-clip" class="clip" data-start="6.3" data-duration="1.0">
+          <div id="cd-2-box" class="cd-ring"><span class="cd-num">۲</span></div>
+        </div>
+        <div id="cd-1-clip" class="clip" data-start="7.3" data-duration="0.7">
+          <div id="cd-1-box" class="cd-ring"><span class="cd-num">۱</span></div>
+        </div>
+        <div id="cd-go-clip" class="clip" data-start="8.0" data-duration="0.5">
+          <div id="cd-go-box" class="cd-go">✨ جواب نیتیو 👇</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-bg-img", { scale: 1.03, x: -12, y: 6 }, { scale: 1.11, x: 12, y: -8, duration: 8.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-b1", { y: 30, opacity: 0.25 }, { y: -45, opacity: 0.7, duration: 8.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-b2", { y: -20, opacity: 0.2 }, { y: 40, opacity: 0.65, duration: 8.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hook-badge-box", { scale: 0.88, y: -14, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.25, ease: "back.out(1.8)" }, 0.04);
+    tl.fromTo("#hook-title-txt", { scale: 0.92, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, 0.12);
+
+    tl.fromTo("#cd-3-box", { scale: 0.55, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }, 5.3);
+    tl.to("#cd-3-box", { scale: 0.94, duration: 0.7, ease: "sine.inOut" }, 5.52);
+
+    tl.fromTo("#cd-2-box", { scale: 0.55, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }, 6.3);
+    tl.to("#cd-2-box", { scale: 0.94, duration: 0.7, ease: "sine.inOut" }, 6.52);
+
+    tl.fromTo("#cd-1-box", { scale: 0.55, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }, 7.3);
+    tl.to("#cd-1-box", { scale: 0.95, duration: 0.45, ease: "sine.inOut" }, 7.52);
+
+    tl.fromTo("#cd-go-box", { scale: 0.75, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.22, ease: "back.out(2.0)" }, 8.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

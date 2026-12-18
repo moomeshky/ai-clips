@@ -1,0 +1,118 @@
+<template>
+  <style>
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Vazirmatn", sans-serif; background: #120d0a; }
+    .dlg-layer { position: absolute; inset: 0; }
+    .dlg-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .dlg-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,10,8,0.82) 0%, rgba(14,10,8,0.35) 38%, rgba(14,10,8,0.05) 65%, rgba(14,10,8,0.4) 100%);
+    }
+    .bubble-wrap { position: absolute; top: 210px; left: 72px; right: 190px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .speaker-row { display: flex; align-items: center; gap: 12px; }
+    .speaker-pill { padding: 10px 26px; border-radius: 999px; font-size: 30px; font-weight: 700; direction: rtl; }
+    .speaker-sara { background: #ffb703; color: #1f1300; }
+    .speaker-arya { background: #2ec4b6; color: #081c15; }
+    .wave { display: flex; align-items: center; gap: 5px; height: 28px; }
+    .wave-bar { width: 6px; height: 10px; border-radius: 99px; background: #ffd166; }
+    .speech-bubble {
+      width: 100%; background: rgba(255, 250, 243, 0.96); color: #1a1412; border-radius: 32px; padding: 34px 38px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.5); text-align: center; display: flex; flex-direction: column; gap: 16px;
+    }
+    .en-line { font-size: 42px; font-weight: 800; line-height: 1.3; direction: ltr; color: #1a1412; }
+    .fa-sub { font-size: 34px; font-weight: 700; color: #5c4d42; direction: rtl; }
+    .idiom-pop {
+      display: inline-block; background: #ffb703; color: #1f1300; padding: 8px 24px; border-radius: 18px;
+      font-size: 48px; font-weight: 800; margin-top: 6px; box-shadow: 0 8px 24px rgba(255, 183, 3, 0.45);
+    }
+    .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,0.5) 0%, rgba(255,183,3,0) 70%); pointer-events: none; }
+    .db1 { width: 110px; height: 110px; top: 440px; left: 80px; }
+    .db2 { width: 130px; height: 130px; top: 880px; right: 130px; }
+  </style>
+
+  <div id="root" data-composition-id="dialogue" data-width="1080" data-height="1920">
+    <!-- Beat 1: Sara -->
+    <div id="dlg-beat1" class="clip dlg-layer" data-start="0" data-duration="3.1">
+      <img id="dlg-bg1" class="dlg-bg" src="assets/images/samepage_sara.jpg" alt="" data-layout-allow-overflow />
+      <div class="dlg-scrim"></div>
+      <div id="dlg-b1" class="bokeh db1"></div>
+      <div class="bubble-wrap">
+        <div class="speaker-row">
+          <div class="speaker-pill speaker-sara">👩 سارا (Sara)</div>
+          <div class="wave">
+            <span id="w1-a" class="wave-bar"></span>
+            <span id="w1-b" class="wave-bar"></span>
+            <span id="w1-c" class="wave-bar"></span>
+            <span id="w1-d" class="wave-bar"></span>
+          </div>
+        </div>
+        <div id="dlg-bub1" class="speech-bubble">
+          <div class="en-line">“So, do we agree on the plan?”</div>
+          <div class="fa-sub">پس روی این برنامه با هم توافق داریم؟</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2: Arya (Veo Video with native audio) -->
+    <video
+      id="dlg-vid2"
+      class="clip dlg-bg"
+      src="assets/video/arya_dialogue.mp4"
+      data-media-start="0.2"
+      data-start="3.1"
+      data-duration="3.0"
+      data-has-audio="true"
+      playsinline
+      data-layout-allow-overflow
+    ></video>
+    <div id="dlg-beat2" class="clip dlg-layer" data-start="3.1" data-duration="3.0">
+      <div class="dlg-scrim"></div>
+      <div id="dlg-b2" class="bokeh db2"></div>
+      <div class="bubble-wrap">
+        <div class="speaker-row">
+          <div class="speaker-pill speaker-arya">🧑 آریا (Arya)</div>
+          <div class="wave">
+            <span id="w2-a" class="wave-bar"></span>
+            <span id="w2-b" class="wave-bar"></span>
+            <span id="w2-c" class="wave-bar"></span>
+            <span id="w2-d" class="wave-bar"></span>
+          </div>
+        </div>
+        <div id="dlg-bub2" class="speech-bubble">
+          <div class="en-line">“Yes, we're...”</div>
+          <div>
+            <span id="dlg-idiom-highlight" class="idiom-pop" data-var-text="idiom">on the same page!</span>
+          </div>
+          <div class="fa-sub">آره، کاملاً هم‌نظر و هماهنگیم!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Beat 1: Sara
+    tl.fromTo("#dlg-bg1", { scale: 1.03, x: -14 }, { scale: 1.1, x: 12, duration: 3.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#dlg-b1", { y: 20, opacity: 0.2 }, { y: -30, opacity: 0.65, duration: 3.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#dlg-bub1", { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 0.08);
+    ["#w1-a", "#w1-b", "#w1-c", "#w1-d"].forEach((sel, idx) => {
+      tl.fromTo(sel, { scaleY: 0.6 }, { scaleY: 2.2, duration: 0.28, repeat: 8, yoyo: true, ease: "sine.inOut" }, 0.15 + idx * 0.08);
+    });
+
+    // Beat 2: Arya live Veo video + punch-in on "on the same page!"
+    tl.fromTo("#dlg-vid2", { scale: 1.0 }, { scale: 1.04, duration: 0.9, ease: "sine.inOut" }, 3.1);
+    tl.to("#dlg-vid2", { scale: 1.09, y: -14, duration: 0.35, ease: "power2.out" }, 4.0);
+    tl.to("#dlg-vid2", { scale: 1.05, duration: 1.75, ease: "sine.out" }, 4.35);
+    tl.fromTo("#dlg-b2", { y: 25, opacity: 0.2 }, { y: -40, opacity: 0.7, duration: 3.0, ease: "sine.inOut" }, 3.1);
+    tl.fromTo("#dlg-bub2", { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 3.18);
+    ["#w2-a", "#w2-b", "#w2-c", "#w2-d"].forEach((sel, idx) => {
+      tl.fromTo(sel, { scaleY: 0.6 }, { scaleY: 2.3, duration: 0.26, repeat: 8, yoyo: true, ease: "sine.inOut" }, 3.25 + idx * 0.07);
+    });
+    tl.fromTo("#dlg-idiom-highlight", { scale: 0.75, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 0.3, ease: "back.out(2.0)" }, 4.0);
+    tl.to("#dlg-idiom-highlight", { scale: 1.0, duration: 0.2, ease: "power2.out" }, 4.3);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["dialogue"] = tl;
+  </script>
+</template>

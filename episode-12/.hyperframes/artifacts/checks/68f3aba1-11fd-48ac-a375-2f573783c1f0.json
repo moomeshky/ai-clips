@@ -1,0 +1,434 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"brand-watermark-clip\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#brand-watermark-clip",
+        "dataAttributes": {},
+        "sourceFile": "D:\\AntiGravProj\\engWithAIclips\\episode-12\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"brand-watermark-clip\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 1: assets/audio/line3_example.wav at 23.25-27.35s and assets/audio/fa_outro.wav at 27.3-28.9s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"dlg-vid2\"> has data-start=\"4.2\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#dlg-vid2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\AntiGravProj\\engWithAIclips\\episode-12\\compositions\\dialogue.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"4.2\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\AntiGravProj\\engWithAIclips\\episode-12\\compositions\\hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#hook-badge-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 259.92,
+          "y": 211,
+          "width": 442.17,
+          "height": 50
+        },
+        "time": 1.606,
+        "rect": {
+          "left": 259.92,
+          "top": 211,
+          "right": 702.09,
+          "bottom": 261,
+          "width": 442.17,
+          "height": 50
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "⏱️ چالش ۳ ثانیه‌ای | سطح مبتدی",
+        "message": "<div> \"⏱️ چالش ۳ ثانیه‌ای | سطح مبتدی\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.606,
+        "lastSeen": 4.817,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.606,
+          4.817
+        ]
+      },
+      {
+        "selector": "div.brand-watermark > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-var-text": "brandHandle"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 397.41,
+          "y": 1254,
+          "width": 187.17,
+          "height": 38
+        },
+        "time": 1.606,
+        "rect": {
+          "left": 397.41,
+          "top": 1254,
+          "right": 584.58,
+          "bottom": 1292,
+          "width": 187.17,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "@english.ba.clip",
+        "message": "<span> \"@english.ba.clip\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.606,
+        "lastSeen": 27.294,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.606,
+          4.817,
+          8.028,
+          11.239,
+          14.45,
+          17.661,
+          20.872,
+          24.083,
+          27.294
+        ]
+      },
+      {
+        "selector": "div.speaker-pill.speaker-arya",
+        "dataAttributes": {},
+        "sourceFile": "compositions/dialogue.html",
+        "bbox": {
+          "x": 367.36,
+          "y": 221,
+          "width": 176.27,
+          "height": 47
+        },
+        "time": 8.028,
+        "rect": {
+          "left": 367.36,
+          "top": 221,
+          "right": 543.63,
+          "bottom": 268,
+          "width": 176.27,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "🧑 آریا (Arya)",
+        "message": "<div> \"🧑 آریا (Arya)\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.028,
+        "lastSeen": 8.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.028
+        ]
+      },
+      {
+        "selector": "div.speaker-pill.speaker-sara",
+        "dataAttributes": {},
+        "sourceFile": "compositions/dialogue.html",
+        "bbox": {
+          "x": 361.91,
+          "y": 221,
+          "width": 187.17,
+          "height": 47
+        },
+        "time": 11.239,
+        "rect": {
+          "left": 361.91,
+          "top": 221,
+          "right": 549.08,
+          "bottom": 268,
+          "width": 187.17,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "👩 سارا (Sara)",
+        "message": "<div> \"👩 سارا (Sara)\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.239,
+        "lastSeen": 14.45,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.239,
+          14.45
+        ]
+      },
+      {
+        "selector": "div.bd-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/breakdown.html",
+        "bbox": {
+          "x": 338.17,
+          "y": 256,
+          "width": 285.64,
+          "height": 50
+        },
+        "time": 17.661,
+        "rect": {
+          "left": 338.17,
+          "top": 256,
+          "right": 623.81,
+          "bottom": 306,
+          "width": 285.64,
+          "height": 50
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✨ جواب چالش امروز",
+        "message": "<div> \"✨ جواب چالش امروز\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.661,
+        "lastSeen": 20.872,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.661,
+          20.872
+        ]
+      },
+      {
+        "selector": "#bd-tip-box",
+        "dataAttributes": {},
+        "sourceFile": "compositions/breakdown.html",
+        "bbox": {
+          "x": 146.94,
+          "y": 775.39,
+          "width": 668.12,
+          "height": 103.14
+        },
+        "time": 17.661,
+        "rect": {
+          "left": 146.94,
+          "top": 775.39,
+          "right": 815.06,
+          "bottom": 878.53,
+          "width": 668.12,
+          "height": 103.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "💡 معادل دقیق فارسیش: «ماهی رو هر وقت از آب بگیر",
+        "message": "<div> \"💡 معادل دقیق فارسیش: «ماهی رو هر وقت از آب بگیر\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.661,
+        "lastSeen": 20.872,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.661,
+          20.872
+        ]
+      },
+      {
+        "selector": "div.ex-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/example.html",
+        "bbox": {
+          "x": 261.13,
+          "y": 257,
+          "width": 439.75,
+          "height": 59
+        },
+        "time": 24.083,
+        "rect": {
+          "left": 261.13,
+          "top": 257,
+          "right": 700.88,
+          "bottom": 316,
+          "width": 439.75,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "📝 مثال دوم برای جا افتادن:",
+        "message": "<div> \"📝 مثال دوم برای جا افتادن:\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.083,
+        "lastSeen": 27.294,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          24.083,
+          27.294
+        ]
+      }
+    ],
+    "duration": 28.9,
+    "samples": [
+      1.606,
+      4.817,
+      8.028,
+      11.239,
+      14.45,
+      17.661,
+      20.872,
+      24.083,
+      27.294
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.606,
+      8.028,
+      14.45,
+      20.872,
+      27.294
+    ],
+    "checked": 24,
+    "passed": 24
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"@english.ba.clip\" renders at 24 px for 28.90 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "@english.ba.clip",
+        "selector": "div.brand-watermark > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 397.41,
+          "y": 1254,
+          "width": 187.17,
+          "height": 38
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 28.9,
+        "elements": [
+          {
+            "selector": "div.brand-watermark > span:nth-of-type(2)",
+            "text": "@english.ba.clip",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 28.9
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 232
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

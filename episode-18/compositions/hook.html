@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Vazirmatn", sans-serif; background: #120d0a; }
+    .hook-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hook-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,10,8,0.88) 0%, rgba(14,10,8,0.56) 42%, rgba(14,10,8,0.12) 68%, rgba(14,10,8,0.45) 100%);
+    }
+    .hook-band {
+      position: absolute; top: 205px; left: 72px; right: 190px;
+      display: flex; flex-direction: column; align-items: center; gap: 22px; direction: rtl; text-align: center;
+    }
+    .hook-badge {
+      background: rgba(255, 183, 3, 0.2); border: 2px solid #ffb703; color: #ffd166;
+      font-size: 29px; font-weight: 800; padding: 12px 26px; border-radius: 999px;
+      opacity: 1;
+    }
+    .hook-title {
+      color: #fffaf3; font-size: 52px; font-weight: 800; line-height: 1.32;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.7);
+      opacity: 1;
+    }
+    .hook-next {
+      background: #2ec4b6; color: #081c15; font-size: 36px; font-weight: 800;
+      padding: 14px 32px; border-radius: 20px; box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,0.5) 0%, rgba(255,183,3,0) 70%); pointer-events: none; }
+    .b1 { width: 120px; height: 120px; top: 380px; left: 90px; }
+    .b2 { width: 90px; height: 90px; top: 620px; right: 140px; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <img id="hook-bg-img" class="hook-bg" src="assets/images/taxi_sara.jpg" alt="" data-layout-allow-overflow />
+    <div class="hook-scrim"></div>
+    <div id="hk-b1" class="bokeh b1"></div>
+    <div id="hk-b2" class="bokeh b2"></div>
+
+    <div class="hook-band">
+      <div id="hook-badge-box" class="hook-badge">🚕 انگلیسی در تاکسی | مبتدی vs نیتیو</div>
+      <h1 id="hook-title-txt" class="hook-title" data-var-text="hookTitle">تو تاکسی نگو «Stop here!» ❌</h1>
+      <div id="hook-next-clip" class="clip" data-start="1.0" data-duration="1.2">
+        <div id="hook-next-box" class="hook-next">✅ نیتیوها چی میگن؟ 👇</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-bg-img", { scale: 1.03, x: -10, y: 5 }, { scale: 1.09, x: 10, y: -6, duration: 2.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-b1", { y: 20, opacity: 0.25 }, { y: -35, opacity: 0.7, duration: 2.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-b2", { y: -15, opacity: 0.2 }, { y: 30, opacity: 0.65, duration: 2.2, ease: "sine.inOut" }, 0);
+    /* Frame Zero Law: badge & title stay opacity: 1 at t = 0.00s */
+    tl.fromTo("#hook-badge-box", { scale: 0.96, opacity: 1 }, { scale: 1.0, opacity: 1, duration: 0.22, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#hook-title-txt", { scale: 0.96, opacity: 1 }, { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(1.5)" }, 0);
+    tl.fromTo("#hook-next-box", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.24, ease: "back.out(1.8)" }, 1.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

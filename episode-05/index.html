@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  lang="fa"
+  data-composition-variables='[
+    {"id":"brandHandle","type":"string","label":"Page Handle","default":"@english.ba.clip"},
+    {"id":"hookTitle","type":"string","label":"Hook Title","default":"میخوای بگی «سراپا گوشم»؟"},
+    {"id":"idiom","type":"string","label":"Target Idiom","default":"I’m all ears!"},
+    {"id":"idiomMeaning","type":"string","label":"Persian Meaning","default":"سراپا گوشم! / با دقت گوش میدم!"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+      @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+      :root { --ground: #120d0a; --ink: #fffaf3; --accent: #ffb703; --font-display: "Vazirmatn", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); font-family: var(--font-display); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      .brand-watermark-wrap { position: absolute; top: 1245px; left: 72px; right: 190px; display: flex; justify-content: center; z-index: 30; pointer-events: none; }
+      .brand-watermark {
+        display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px; border-radius: 999px;
+        background: rgba(18, 13, 10, 0.56); border: 1px solid rgba(255, 209, 102, 0.32);
+        color: rgba(255, 250, 243, 0.88); font-size: 24px; font-weight: 700; letter-spacing: 0.02em;
+        direction: ltr; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+      .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #ffb703; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="1080" data-height="1920">
+      <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="dialogue" class="clip" data-composition-id="dialogue" data-composition-src="compositions/dialogue.html" data-start="4.4" data-duration="5.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="breakdown" class="clip" data-composition-id="breakdown" data-composition-src="compositions/breakdown.html" data-start="10.1" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="example" class="clip" data-composition-id="example" data-composition-src="compositions/example.html" data-start="14.5" data-duration="5.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="audio-fa-hook" class="clip" src="assets/audio/fa_hook.wav" data-start="0.15" data-duration="4.08" data-track-index="1" data-volume="1"></audio>
+      <audio id="audio-line1" class="clip" src="assets/audio/line1.mp3" data-start="4.6" data-duration="1.87" data-track-index="1" data-volume="1"></audio>
+      <audio id="audio-fa-breakdown" class="clip" src="assets/audio/fa_breakdown.wav" data-start="10.3" data-duration="3.69" data-track-index="1" data-volume="1"></audio>
+      <audio id="audio-line3" class="clip" src="assets/audio/line3.mp3" data-start="14.65" data-duration="2.64" data-track-index="1" data-volume="1"></audio>
+      <audio id="audio-fa-cta" class="clip" src="assets/audio/fa_cta.wav" data-start="17.8" data-duration="1.68" data-track-index="1" data-volume="1"></audio>
+      <audio id="audio-bgm" class="clip" src="assets/audio/bgm_cafe.mp3" data-start="0" data-duration="20.4" data-track-index="2" data-volume="0.22" data-fade-in="0.8" data-fade-out="1.2"></audio>
+
+      <div id="brand-watermark-clip" class="clip brand-watermark-wrap" data-start="0" data-duration="20.4" data-track-index="3" data-track-kind="graphics">
+        <div class="brand-watermark">
+          <span class="brand-dot"></span>
+          <span data-var-text="brandHandle">@english.ba.clip</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

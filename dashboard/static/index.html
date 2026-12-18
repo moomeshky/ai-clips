@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استودیو مدیریت کلیپ‌های آموزش زبان | EngWithAI</title>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("/media/episode-01/assets/fonts/Vazirmatn-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("/media/episode-01/assets/fonts/Vazirmatn-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src: url("/media/episode-01/assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype");
+        font-weight: 800;
+      }
+      :root {
+        --bg: #0b0d12;
+        --panel: #141821;
+        --panel-2: #1b212d;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f3f5f8;
+        --muted: #98a2b3;
+        --accent: #ffb703;
+        --accent-ink: #1a1200;
+        --telegram: #229ed9;
+        --success: #2ec4b6;
+        --danger: #ef476f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Vazirmatn", system-ui, sans-serif;
+        background: radial-gradient(circle at top right, #182032 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 24px;
+        background: rgba(20, 24, 33, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), #fb8500);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .brand h1 {
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .brand p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill-stat {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .pill-stat b {
+        color: var(--text);
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 10px 18px;
+        transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-secondary {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background: #232a39;
+      }
+      .btn-accent {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .btn-accent:hover {
+        filter: brightness(1.06);
+      }
+      .btn-telegram {
+        background: linear-gradient(135deg, #2aabee, #229ed9);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(34, 158, 217, 0.28);
+      }
+      .btn-telegram:hover {
+        filter: brightness(1.08);
+      }
+      .btn-instagram {
+        background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(221, 42, 123, 0.28);
+      }
+      .btn-instagram:hover {
+        filter: brightness(1.08);
+      }
+      .btn-ai {
+        background: linear-gradient(135deg, #7b2cbf, #5a189a);
+        color: #ffffff;
+      }
+      .btn-danger {
+        background: rgba(239, 71, 111, 0.15);
+        color: #ff7597;
+        border: 1px solid rgba(239, 71, 111, 0.35);
+      }
+      .main-grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .card-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .episode-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ep-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--panel-2);
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .ep-item.active {
+        border-color: var(--accent);
+        background: #202736;
+      }
+      .ep-thumb {
+        width: 54px;
+        height: 96px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #0d1017;
+        flex-shrink: 0;
+      }
+      .ep-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .ep-info h3 {
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ep-idiom {
+        font-size: 13px;
+        color: var(--accent);
+        direction: ltr;
+        text-align: right;
+        font-weight: 700;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge-ready {
+        background: rgba(255, 183, 3, 0.16);
+        color: var(--accent);
+      }
+      .badge-sent_telegram {
+        background: rgba(34, 158, 217, 0.18);
+        color: #5cc8ff;
+      }
+      .badge-published_instagram {
+        background: rgba(46, 196, 182, 0.18);
+        color: var(--success);
+      }
+      .badge-draft {
+        background: rgba(152, 162, 179, 0.16);
+        color: var(--muted);
+      }
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 310px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 780px) {
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .phone-frame {
+        background: #07090d;
+        border: 3px solid #2b3242;
+        border-radius: 28px;
+        padding: 10px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      }
+      .phone-frame video {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+        display: block;
+        background: #000;
+      }
+      .video-meta-bar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 10px;
+        padding: 0 4px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font-family: inherit;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 14px;
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--accent);
+      }
+      textarea {
+        min-height: 230px;
+        resize: vertical;
+        line-height: 1.7;
+      }
+      .caption-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 8px 0 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .queue-section {
+        margin-top: 24px;
+      }
+      .queue-form {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 120px 160px auto;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 720px) {
+        .queue-form {
+          grid-template-columns: 1fr;
+        }
+      }
+      .queue-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .queue-item {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(6px);
+        display: none;
+        place-items: center;
+        padding: 20px;
+        z-index: 50;
+      }
+      .modal-backdrop.open {
+        display: grid;
+      }
+      .modal {
+        width: 100%;
+        max-width: 520px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 24px;
+      }
+      .modal-help {
+        background: rgba(34, 158, 217, 0.1);
+        border: 1px solid rgba(34, 158, 217, 0.3);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 12.5px;
+        color: #cbeaff;
+        margin-bottom: 16px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        background: #1f2937;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.25s ease;
+        z-index: 100;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .insights-box {
+        margin-top: 18px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+      }
+      .insights-box-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .insights-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      @media (max-width: 900px) {
+        .insights-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .insights-grid input {
+        padding: 8px 10px;
+        font-size: 13px;
+        background: var(--panel);
+      }
+      .kpi-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .kpi-chip {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .kpi-chip.good {
+        background: rgba(46, 196, 182, 0.14);
+        border-color: rgba(46, 196, 182, 0.4);
+        color: var(--success);
+      }
+      .kpi-chip.warn {
+        background: rgba(255, 183, 3, 0.14);
+        border-color: rgba(255, 183, 3, 0.4);
+        color: var(--accent);
+      }
+      .kpi-chip.low {
+        background: rgba(239, 71, 111, 0.14);
+        border-color: rgba(239, 71, 111, 0.4);
+        color: #ff7597;
+      }
+      .baseline-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 900px) {
+        .baseline-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .stat-tile {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        text-align: center;
+      }
+      .stat-tile .val {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .stat-tile .lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .format-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 820px) {
+        .format-stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .format-stat-card {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .diag-banner {
+        background: rgba(255, 183, 3, 0.1);
+        border: 1px solid rgba(255, 183, 3, 0.35);
+        color: #ffe8a3;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .carousel-previews {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin: 14px 0;
+      }
+      @media (max-width: 900px) {
+        .carousel-previews {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .slide-thumb-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .slide-thumb-wrap canvas {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #120d0a;
+        transition: transform 0.12s ease, border-color 0.12s ease;
+      }
+      .slide-thumb-wrap:hover canvas {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .slide-thumb-wrap span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="brand-logo">EA</div>
+          <div>
+            <h1>استودیو مدیریت کلیپ‌های آموزش زبان</h1>
+            <p>مدیریت ویدیوها، تولید کپشن هوشمند و ارسال مستقیم به تلگرام</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="pill-stat">اپیزودها: <b id="stat-total">0</b></div>
+          <div class="pill-stat">تلگرام: <b id="stat-tg">وضعیت نامشخص</b></div>
+          <button class="btn-secondary" onclick="openSettings()">⚙️ تنظیمات تلگرام</button>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <!-- Sidebar: Episodes List -->
+        <aside class="card">
+          <div class="card-title">
+            <span>🎬 لیست کلیپ‌ها</span>
+            <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px" onclick="loadData()">
+              🔄 بروزرسانی
+            </button>
+          </div>
+          <div id="episode-list" class="episode-list"></div>
+        </aside>
+
+        <!-- Main Studio -->
+        <main class="card">
+          <div id="studio-empty" style="text-align: center; padding: 60px 20px; color: var(--muted); display: none">
+            یک اپیزود را از لیست سمت راست انتخاب کنید.
+          </div>
+
+          <div id="studio-content" class="workspace-grid">
+            <!-- Video Preview -->
+            <div>
+              <div class="phone-frame">
+                <video id="ep-video" controls playsinline></video>
+              </div>
+              <div class="video-meta-bar">
+                <span id="ep-size">—</span>
+                <span id="ep-sent-time">هنوز ارسال نشده</span>
+              </div>
+              <div id="ep-ig-time" style="font-size: 12px; color: var(--success); margin-top: 4px; padding: 0 4px"></div>
+            </div>
+
+            <!-- Editor & Telegram Actions -->
+            <div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>عنوان کلیپ (فارسی)</label>
+                  <input id="f-title" type="text" />
+                </div>
+                <div class="field">
+                  <label>اصطلاح انگلیسی</label>
+                  <input id="f-idiom" type="text" dir="ltr" />
+                </div>
+                <div class="field">
+                  <label>فرمت محتوا</label>
+                  <select id="f-format">
+                    <option value="idiom">🎬 اصطلاح در موقعیت واقعی</option>
+                    <option value="challenge">⏱️ چالش ۲ ثانیه‌ای (زیر ۵ ثانیه)</option>
+                    <option value="compare">⚡ مقایسه مبتدی vs نیتیو</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>موسیقی پس‌زمینه (بدون کپی‌رایت)</label>
+                  <div style="display: flex; gap: 8px; align-items: center">
+                    <select id="f-bgm" onchange="updateBgmPreview()">
+                      <option value="bgm_cafe.mp3">☕ کافه صمیمی (bgm_cafe)</option>
+                      <option value="bgm_upbeat.mp3">⚡ پرانرژی خیابانی (bgm_upbeat)</option>
+                      <option value="bgm_office.mp3">💼 مدرن و کاری (bgm_office)</option>
+                    </select>
+                    <button type="button" class="btn-secondary" style="padding: 9px 12px" onclick="toggleBgmPlay()" id="btn-bgm-play" title="پیش‌شنیدن موزیک">▶️</button>
+                  </div>
+                  <audio id="bgm-preview-audio" style="display: none"></audio>
+                </div>
+                <div class="field">
+                  <label>سطح</label>
+                  <select id="f-level">
+                    <option value="مبتدی">مبتدی</option>
+                    <option value="متوسط">متوسط</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>وضعیت انتشار</label>
+                  <select id="f-status">
+                    <option value="ready">آماده ارسال</option>
+                    <option value="sent_telegram">ارسال شده به تلگرام</option>
+                    <option value="published_instagram">منتشر شده در اینستاگرام</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>کپشن اینستاگرام + هشتگ‌ها (همراه ویدیو به تلگرام ارسال می‌شود)</label>
+                <textarea id="f-caption" oninput="updateCharCount()"></textarea>
+              </div>
+              <div class="caption-bar">
+                <span id="char-count">0 کاراکتر</span>
+                <span>کپشن بالای ۱۰۲۴ کاراکتر در تلگرام به‌صورت پیام جداگانه ارسال می‌شود.</span>
+              </div>
+
+              <div id="publish-banner" style="display: none; margin-bottom: 14px; padding: 14px 18px; border-radius: 14px; background: rgba(46, 196, 182, 0.16); border: 1px solid var(--success); color: #d8fff9; font-weight: 700; font-size: 14px; justify-content: space-between; align-items: center;">
+                <span id="publish-banner-text"></span>
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px" onclick="document.getElementById('publish-banner').style.display='none'">✕</button>
+              </div>
+
+              <div class="action-row">
+                <button id="btn-send-tg" class="btn-telegram" onclick="sendToTelegram()">
+                  ✈️ ارسال به تلگرام
+                </button>
+                <button id="btn-gen-cap" class="btn-ai" onclick="generateCaption()">
+                  ✨ تولید کپشن با Gemini
+                </button>
+                <button class="btn-secondary" onclick="downloadReelsCover()">🖼️ دانلود کاور ریلز</button>
+                <button class="btn-secondary" onclick="openCarouselModal()">🗂️ ساخت اسلایدشو (۵ اسلاید)</button>
+                <button class="btn-secondary" onclick="copyCaption()">📋 کپی کپشن</button>
+                <button class="btn-accent" onclick="saveEpisodeMeta()">💾 ذخیره</button>
+              </div>
+
+              <!-- Per-Episode Insights Tracker -->
+              <div class="insights-box">
+                <div class="insights-box-head">
+                  <span style="font-size: 13.5px; font-weight: 800">📊 آمار این ریلز (Insights)</span>
+                  <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px" onclick="saveEpisodeInsights()">
+                    💾 ذخیره آمار قسمت
+                  </button>
+                </div>
+                <div class="insights-grid">
+                  <div class="field">
+                    <label>بازدید</label>
+                    <input id="ins-views" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>لایک</label>
+                    <input id="ins-likes" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>کامنت</label>
+                    <input id="ins-comments" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>شیر (Share)</label>
+                    <input id="ins-shares" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>سیو (Save)</label>
+                    <input id="ins-saves" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>فالوور جدید</label>
+                    <input id="ins-follows" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
+                  </div>
+                </div>
+                <div id="ins-kpi-bar" class="kpi-bar"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Insights & Format Performance Overview -->
+      <section class="card queue-section" id="insights-overview">
+        <div class="card-title">
+          <span>📈 تحلیل عملکرد پیج و مقایسه فرمت‌ها</span>
+          <span id="ins-period-badge" class="badge badge-ready">10 Nov - 10 Dec 2026</span>
+        </div>
+        <div id="baseline-grid" class="baseline-grid"></div>
+        <div id="diag-banner" class="diag-banner"></div>
+        <div id="format-stats-grid" class="format-stats-grid"></div>
+      </section>
+
+      <!-- Content Queue / Ideas -->
+      <section class="card queue-section">
+        <div class="card-title">
+          <span>🗓️ صف ایده‌های بعدی (تقویم محتوا)</span>
+        </div>
+        <div class="queue-form">
+          <input id="q-title" type="text" placeholder="موقعیت یا عنوان فارسی (مثلاً: وقتی خیلی خسته‌ام)" />
+          <input id="q-idiom" type="text" dir="ltr" placeholder="اصطلاح انگلیسی (مثلاً: I'm beat!)" />
+          <select id="q-level">
+            <option value="مبتدی">مبتدی</option>
+            <option value="متوسط">متوسط</option>
+          </select>
+          <select id="q-format">
+            <option value="idiom">🎬 اصطلاح واقعی</option>
+            <option value="challenge">⏱️ چالش ۲ ثانیه‌ای (زیر ۵ ثانیه)</option>
+            <option value="compare">⚡ مبتدی vs نیتیو</option>
+          </select>
+          <button class="btn-accent" onclick="addQueueItem()">➕ افزودن ایده</button>
+        </div>
+        <div id="queue-list" class="queue-list"></div>
+      </section>
+    </div>
+
+    <!-- Carousel 5-Slide Generator Modal -->
+    <div id="carousel-modal" class="modal-backdrop">
+      <div class="modal" style="max-width: 920px; max-height: 92vh; overflow-y: auto">
+        <div class="card-title">
+          <span>🗂️ ساخت پست اسلایدشو (۵ اسلاید · ۴:۵ اینستاگرام)</span>
+          <button class="btn-secondary" style="padding: 6px 10px" onclick="closeCarouselModal()">✕</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسلاید ۱ — تیتر هوک فارسی</label>
+            <input id="c-title" type="text" oninput="renderCarouselPreviews()" />
+          </div>
+          <div class="field">
+            <label>اسلاید ۲ — جمله کتابی / غلط (❌)</label>
+            <input id="c-wrong" type="text" dir="ltr" oninput="renderCarouselPreviews()" />
+          </div>
+          <div class="field">
+            <label>اسلاید ۳ — اصطلاح نیتیو (✅)</label>
+            <input id="c-idiom" type="text" dir="ltr" oninput="renderCarouselPreviews()" />
+          </div>
+          <div class="field">
+            <label>اسلاید ۳ — معنی فارسی و نکته</label>
+            <input id="c-tip" type="text" oninput="renderCarouselPreviews()" />
+          </div>
+          <div class="field">
+            <label>اسلاید ۴ — مثال انگلیسی</label>
+            <input id="c-ex-en" type="text" dir="ltr" oninput="renderCarouselPreviews()" />
+          </div>
+          <div class="field">
+            <label>اسلاید ۴ — ترجمه فارسی مثال</label>
+            <input id="c-ex-fa" type="text" oninput="renderCarouselPreviews()" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 10px">
+          <label>اسلاید ۵ — دعوت به Save / Share / Comment</label>
+          <input id="c-cta" type="text" oninput="renderCarouselPreviews()" />
+        </div>
+        <div class="carousel-previews" id="carousel-previews">
+          <div class="slide-thumb-wrap" onclick="downloadSingleSlide(0)"><canvas id="cs-0" width="1080" height="1350"></canvas><span>اسلاید ۱ (کلیک برای دانلود)</span></div>
+          <div class="slide-thumb-wrap" onclick="downloadSingleSlide(1)"><canvas id="cs-1" width="1080" height="1350"></canvas><span>اسلاید ۲ (کلیک برای دانلود)</span></div>
+          <div class="slide-thumb-wrap" onclick="downloadSingleSlide(2)"><canvas id="cs-2" width="1080" height="1350"></canvas><span>اسلاید ۳ (کلیک برای دانلود)</span></div>
+          <div class="slide-thumb-wrap" onclick="downloadSingleSlide(3)"><canvas id="cs-3" width="1080" height="1350"></canvas><span>اسلاید ۴ (کلیک برای دانلود)</span></div>
+          <div class="slide-thumb-wrap" onclick="downloadSingleSlide(4)"><canvas id="cs-4" width="1080" height="1350"></canvas><span>اسلاید ۵ (کلیک برای دانلود)</span></div>
+        </div>
+        <div class="action-row" style="justify-content: space-between; margin-top: 8px">
+          <span style="font-size: 12px; color: var(--muted)">ابعاد هر اسلاید: ۱۰۸۰×۱۳۵۰ (۴:۵ استاندارد اینستاگرام برای بیشترین Save)</span>
+          <button id="btn-dl-carousel-zip" class="btn-accent" onclick="downloadCarouselZip()">📦 دانلود همه ۵ اسلاید (ZIP)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-backdrop">
+      <div class="modal" style="max-width: 580px; max-height: 90vh; overflow-y: auto">
+        <div class="card-title">
+          <span>⚙️ تنظیمات اتصال تلگرام</span>
+          <button class="btn-secondary" style="padding: 6px 10px" onclick="closeSettings()">✕</button>
+        </div>
+        <div class="modal-help">
+          <b>تلگرام:</b> از <b>@BotFather</b> توکن ربات را بگیرید و ربات را Start کنید.<br />
+          برای امنیت اکانت اینستاگرام، ویدیو و کپشن را به تلگرام بفرستید و از اپلیکیشن رسمی اینستاگرام روی گوشی منتشر کنید.
+        </div>
+        <div class="field" style="margin-bottom: 12px">
+          <label>توکن ربات تلگرام (Bot Token)</label>
+          <input id="s-token" type="password" dir="ltr" placeholder="123456789:ABCdef... (در صورت تغییر وارد کنید)" />
+        </div>
+        <div class="field" style="margin-bottom: 18px">
+          <label>آیدی چت یا کانال تلگرام (Chat ID)</label>
+          <input id="s-chat" type="text" dir="ltr" placeholder="@mychannel یا 123456789" />
+        </div>
+        <div class="action-row" style="justify-content: space-between">
+          <button class="btn-secondary" onclick="testTelegram()">🔌 تست تلگرام</button>
+          <button class="btn-accent" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      let episodes = [];
+      let queue = [];
+      let accountInsights = {};
+      let formatStats = {};
+      let selectedId = null;
+
+      const statusLabels = {
+        ready: "آماده ارسال",
+        sent_telegram: "ارسال شده به تلگرام",
+        published_instagram: "منتشر شده در اینستاگرام",
+        draft: "پیش‌نویس",
+      };
+
+      const formatLabels = {
+        idiom: "🎬 اصطلاح واقعی",
+        challenge: "⏱️ چالش ۲ ثانیه‌ای (زیر ۵ ثانیه)",
+        compare: "⚡ مبتدی vs نیتیو",
+      };
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.borderColor = isError ? "var(--danger)" : "var(--success)";
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 6000);
+      }
+
+      function showBanner(msg) {
+        const b = document.getElementById("publish-banner");
+        document.getElementById("publish-banner-text").textContent = msg;
+        b.style.display = "flex";
+      }
+
+      async function loadData() {
+        const [epRes, setRes] = await Promise.all([
+          fetch("/api/episodes").then((r) => r.json()),
+          fetch("/api/settings").then((r) => r.json()),
+        ]);
+        episodes = epRes.episodes || [];
+        queue = epRes.queue || [];
+        accountInsights = epRes.account_insights || {};
+        formatStats = epRes.format_stats || {};
+        document.getElementById("stat-total").textContent = episodes.length;
+        document.getElementById("stat-tg").textContent =
+          setRes.has_telegram_token && setRes.telegram_chat_id ? "متصل" : "نیاز به تنظیم";
+        document.getElementById("s-chat").value = setRes.telegram_chat_id || "";
+
+        renderEpisodes();
+        renderInsightsOverview();
+        renderQueue();
+        if (!selectedId && episodes.length > 0) {
+          selectEpisode(episodes[0].id);
+        } else if (selectedId) {
+          selectEpisode(selectedId);
+        }
+      }
+
+      function renderEpisodes() {
+        const list = document.getElementById("episode-list");
+        list.innerHTML = "";
+        episodes.forEach((ep) => {
+          const div = document.createElement("div");
+          div.className = "ep-item" + (ep.id === selectedId ? " active" : "");
+          div.onclick = () => selectEpisode(ep.id);
+          div.innerHTML = `
+            <img class="ep-thumb" src="${ep.thumbnail_url || ""}" alt="" />
+            <div class="ep-info">
+              <div>
+                <h3>${ep.title || ep.id}</h3>
+                <div class="ep-idiom">${ep.idiom || ""}</div>
+              </div>
+              <div>
+                <span class="badge badge-${ep.status}">${statusLabels[ep.status] || ep.status}</span>
+              </div>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      function selectEpisode(id) {
+        selectedId = id;
+        renderEpisodes();
+        const ep = episodes.find((e) => e.id === id);
+        if (!ep) return;
+        document.getElementById("studio-content").style.display = "grid";
+        document.getElementById("f-title").value = ep.title || "";
+        document.getElementById("f-idiom").value = ep.idiom || "";
+        document.getElementById("f-format").value = ep.format || "idiom";
+        document.getElementById("f-bgm").value = ep.bgm || "bgm_cafe.mp3";
+        document.getElementById("f-level").value = ep.level || "مبتدی";
+        document.getElementById("f-status").value = ep.status || "ready";
+        document.getElementById("f-caption").value = ep.caption || "";
+        updateBgmPreview(true);
+        document.getElementById("ep-size").textContent = ep.size_mb ? `${ep.size_mb} MB · MP4` : "بدون فایل";
+        document.getElementById("ep-sent-time").textContent = ep.sent_at
+          ? `ارسال تلگرام: ${ep.sent_at}`
+          : "هنوز به تلگرام ارسال نشده";
+        document.getElementById("ep-ig-time").textContent = ep.ig_published_at
+          ? `✅ منتشر شده در اینستاگرام: ${ep.ig_published_at}`
+          : "";
+        const video = document.getElementById("ep-video");
+        if (ep.video_url) {
+          video.src = ep.video_url;
+        }
+        const ins = ep.insights || {};
+        document.getElementById("ins-views").value = ins.views ?? "";
+        document.getElementById("ins-likes").value = ins.likes ?? "";
+        document.getElementById("ins-comments").value = ins.comments ?? "";
+        document.getElementById("ins-shares").value = ins.shares ?? "";
+        document.getElementById("ins-saves").value = ins.saves ?? "";
+        document.getElementById("ins-follows").value = ins.follows ?? "";
+        renderEpisodeKpis();
+        updateCharCount();
+      }
+
+      function updateCharCount() {
+        const len = document.getElementById("f-caption").value.length;
+        document.getElementById("char-count").textContent = `${len} کاراکتر`;
+      }
+
+      async function saveEpisodeMeta(silent = false) {
+        if (!selectedId) return;
+        const payload = {
+          title: document.getElementById("f-title").value,
+          idiom: document.getElementById("f-idiom").value,
+          format: document.getElementById("f-format").value,
+          bgm: document.getElementById("f-bgm").value,
+          level: document.getElementById("f-level").value,
+          status: document.getElementById("f-status").value,
+          caption: document.getElementById("f-caption").value,
+        };
+        const res = await fetch(`/api/episodes/${selectedId}/meta`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok && !silent) {
+          showToast("تغییرات ذخیره شد ✓");
+          await loadData();
+        }
+      }
+
+      async function generateCaption() {
+        if (!selectedId) return;
+        await saveEpisodeMeta(true);
+        const btn = document.getElementById("btn-gen-cap");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال نوشتن کپشن...";
+        try {
+          const res = await fetch(`/api/episodes/${selectedId}/generate-caption`, { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "خطا");
+          document.getElementById("f-caption").value = data.caption;
+          updateCharCount();
+          showToast("کپشن جدید با Gemini ساخته شد ✨");
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✨ تولید کپشن با Gemini";
+        }
+      }
+
+      function copyCaption() {
+        const text = document.getElementById("f-caption").value;
+        navigator.clipboard.writeText(text);
+        showToast("کپشن در کلیپ‌بورد کپی شد 📋");
+      }
+
+      async function sendToTelegram() {
+        if (!selectedId) return;
+        await saveEpisodeMeta(true);
+        const btn = document.getElementById("btn-send-tg");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال آپلود به تلگرام...";
+        try {
+          const res = await fetch(`/api/episodes/${selectedId}/send-telegram`, { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "خطا در ارسال");
+          showBanner(`✅ ویدیو و کپشن با موفقیت به تلگرام ارسال شد! (${data.sent_at})`);
+          showToast("ویدیو و کپشن با موفقیت به تلگرام ارسال شد! ✈️");
+          await loadData();
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✈️ ارسال به تلگرام";
+        }
+      }
+
+      function updateBgmPreview(stopOnly = false) {
+        const audio = document.getElementById("bgm-preview-audio");
+        const btn = document.getElementById("btn-bgm-play");
+        const track = document.getElementById("f-bgm").value;
+        audio.pause();
+        btn.textContent = "▶️";
+        audio.src = `/bgm/${track}`;
+        audio.volume = 0.5;
+        if (stopOnly) return;
+      }
+
+      function toggleBgmPlay() {
+        const audio = document.getElementById("bgm-preview-audio");
+        const btn = document.getElementById("btn-bgm-play");
+        if (!audio.src) updateBgmPreview(true);
+        if (audio.paused) {
+          audio.play().then(() => { btn.textContent = "⏸️"; }).catch(() => showToast("فایل موزیک در دسترس نیست.", true));
+        } else {
+          audio.pause();
+          btn.textContent = "▶️";
+        }
+      }
+
+      async function downloadReelsCover() {
+        const ep = episodes.find((e) => e.id === selectedId);
+        if (!ep) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#120d0a";
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        if (ep.thumbnail_url) {
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const i = new Image();
+              i.crossOrigin = "anonymous";
+              i.onload = () => resolve(i);
+              i.onerror = reject;
+              i.src = ep.thumbnail_url;
+            });
+            const scale = Math.max(1080 / img.width, 1920 / img.height);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            ctx.drawImage(img, (1080 - w) / 2, (1920 - h) / 2, w, h);
+          } catch (_) {}
+        }
+
+        const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+        grad.addColorStop(0, "rgba(14,10,8,0.82)");
+        grad.addColorStop(0.45, "rgba(14,10,8,0.52)");
+        grad.addColorStop(0.75, "rgba(14,10,8,0.68)");
+        grad.addColorStop(1, "rgba(14,10,8,0.92)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        const title = (document.getElementById("f-title").value || ep.title || "").trim();
+        const idiom = (document.getElementById("f-idiom").value || ep.idiom || "").trim();
+        const fmt = document.getElementById("f-format").value || "idiom";
+        const badgeText = formatLabels[fmt] || "🎬 آموزش زبان";
+
+        // Format badge
+        ctx.font = "700 36px Vazirmatn, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const bw = ctx.measureText(badgeText).width + 72;
+        ctx.fillStyle = "rgba(255, 183, 3, 0.22)";
+        ctx.strokeStyle = "#ffb703";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(540 - bw / 2, 540, bw, 76, 38);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffd166";
+        ctx.fillText(badgeText, 540, 578);
+
+        // Big Persian Title (centered in 4:5 profile grid safe zone)
+        ctx.font = "800 76px Vazirmatn, sans-serif";
+        ctx.fillStyle = "#fffaf3";
+        ctx.shadowColor = "rgba(0,0,0,0.75)";
+        ctx.shadowBlur = 24;
+        const words = title.split(/\s+/);
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const test = cur ? cur + " " + w : w;
+          if (ctx.measureText(test).width > 860 && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        lines.slice(0, 3).forEach((ln, idx) => {
+          ctx.fillText(ln, 540, 740 + idx * 104);
+        });
+
+        // English idiom pill
+        ctx.shadowBlur = 0;
+        const idiomY = 740 + Math.min(lines.length, 3) * 104 + 60;
+        ctx.font = "800 68px Vazirmatn, sans-serif";
+        const iw = Math.min(920, ctx.measureText(idiom).width + 96);
+        ctx.fillStyle = "#ffb703";
+        ctx.beginPath();
+        ctx.roundRect(540 - iw / 2, idiomY, iw, 118, 32);
+        ctx.fill();
+        ctx.fillStyle = "#1a1200";
+        ctx.fillText(idiom, 540, idiomY + 60);
+
+        // Brand handle
+        ctx.font = "700 34px Vazirmatn, sans-serif";
+        ctx.fillStyle = "rgba(255,250,243,0.9)";
+        ctx.fillText("@english.ba.clip", 540, 1340);
+
+        const a = document.createElement("a");
+        a.download = `${ep.id}-reels-cover.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        showToast("کاور ریلز ۹:۱۶ با موفقیت دانلود شد 🖼️");
+      }
+
+      function renderEpisodeKpis() {
+        const views = Number(document.getElementById("ins-views").value || 0);
+        const comments = Number(document.getElementById("ins-comments").value || 0);
+        const shares = Number(document.getElementById("ins-shares").value || 0);
+        const saves = Number(document.getElementById("ins-saves").value || 0);
+        const bar = document.getElementById("ins-kpi-bar");
+        if (!views) {
+          bar.innerHTML = `<span class="kpi-chip">برای مقایسه دقیق‌تر فرمت‌ها، آمار این ریلز را از Insights اینستاگرام وارد کنید.</span>`;
+          return;
+        }
+        const savePct = ((saves / views) * 100).toFixed(2);
+        const sharePct = ((shares / views) * 100).toFixed(2);
+        const commPct = ((comments / views) * 100).toFixed(2);
+        bar.innerHTML = `
+          <span class="kpi-chip ${savePct >= 1 ? "good" : "warn"}">🔖 نرخ Save: ${savePct}%</span>
+          <span class="kpi-chip ${sharePct >= 0.8 ? "good" : "low"}">📤 نرخ Share: ${sharePct}% ${sharePct < 0.8 ? "(نیاز به تقویت)" : ""}</span>
+          <span class="kpi-chip ${commPct >= 0.3 ? "good" : "low"}">💬 نرخ Comment: ${commPct}% ${commPct < 0.3 ? "(محرک کامنت آسان بگذارید)" : ""}</span>
+        `;
+      }
+
+      async function saveEpisodeInsights() {
+        if (!selectedId) return;
+        const payload = {
+          views: Number(document.getElementById("ins-views").value || 0),
+          likes: Number(document.getElementById("ins-likes").value || 0),
+          comments: Number(document.getElementById("ins-comments").value || 0),
+          shares: Number(document.getElementById("ins-shares").value || 0),
+          saves: Number(document.getElementById("ins-saves").value || 0),
+          follows: Number(document.getElementById("ins-follows").value || 0),
+        };
+        const res = await fetch(`/api/episodes/${selectedId}/insights`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          showToast("آمار ریلز ذخیره و تحلیل شد 📊");
+          await loadData();
+        } else {
+          showToast("خطا در ذخیره آمار", true);
+        }
+      }
+
+      function renderInsightsOverview() {
+        const ai = accountInsights || {};
+        document.getElementById("ins-period-badge").textContent = ai.period || "30 Days";
+        const tiles = [
+          { val: (ai.views || 0).toLocaleString(), lbl: "بازدید کل ریلز" },
+          { val: (ai.followers || 0).toLocaleString(), lbl: "فالوور فعلی" },
+          { val: (ai.likes || 0).toLocaleString(), lbl: "لایک" },
+          { val: (ai.saves || 0).toLocaleString(), lbl: "سیو (Save)" },
+          { val: (ai.shares || 0).toLocaleString(), lbl: "شیر (Share)" },
+          { val: (ai.comments || 0).toLocaleString(), lbl: "کامنت" },
+        ];
+        document.getElementById("baseline-grid").innerHTML = tiles
+          .map((t) => `<div class="stat-tile"><div class="val">${t.val}</div><div class="lbl">${t.lbl}</div></div>`)
+          .join("");
+
+        const views = ai.views || 0;
+        const savePct = views ? (((ai.saves || 0) / views) * 100).toFixed(2) : "0";
+        const sharePct = views ? (((ai.shares || 0) / views) * 100).toFixed(2) : "0";
+        const commPct = views ? (((ai.comments || 0) / views) * 100).toFixed(2) : "0";
+        document.getElementById("diag-banner").innerHTML =
+          `💡 <b>تشخیص پیج:</b> ریچ شما عالی است (میانگین ~${ai.reels ? Math.round(views / ai.reels).toLocaleString() : 0} بازدید در هر ریلز) و نرخ <b>Save (${savePct}%)</b> قوی است. گلوگاه رشد تصاعدی، بالا بردن <b>Share (${sharePct}%)</b> با موقعیت‌های ایرانی و <b>Comment (${commPct}%)</b> با پرسش‌های یک‌کلمه‌ای است.`;
+
+        const fmtKeys = ["idiom", "challenge", "compare"];
+        document.getElementById("format-stats-grid").innerHTML = fmtKeys
+          .map((k) => {
+            const st = formatStats[k] || { count: 0, avg_views: 0, share_rate: 0, save_rate: 0, comment_rate: 0 };
+            return `
+              <div class="format-stat-card">
+                <div style="font-weight:800; font-size:14px; margin-bottom:6px">${formatLabels[k] || k}</div>
+                <div style="font-size:12.5px; color:var(--muted)">
+                  تعداد ثبت‌شده: <b style="color:var(--text)">${st.count}</b> · میانگین بازدید: <b style="color:var(--accent)">${st.avg_views.toLocaleString()}</b><br/>
+                  Save: <b style="color:var(--success)">${st.save_rate}%</b> · Share: <b style="color:var(--text)">${st.share_rate}%</b> · Comment: <b style="color:var(--text)">${st.comment_rate}%</b>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      let carouselBgImg = null;
+      function parseCaptionDefaults(ep) {
+        const cap = ep.caption || "";
+        const wrongMatch = cap.match(/«([^»]+)»/);
+        const lines = cap.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        let exEn = "";
+        let exFa = "";
+        for (let i = 0; i < lines.length; i++) {
+          if (/^[A-Za-z“"']/.test(lines[i]) && !lines[i].startsWith("#") && lines[i].split(" ").length >= 4 && !lines[i].includes(ep.idiom || "---")) {
+            exEn = lines[i];
+          }
+          if (/^📌\s*مثال/.test(lines[i]) && lines[i + 1]) {
+            exEn = lines[i + 1];
+            if (lines[i + 2] && !lines[i + 2].startsWith("✍️") && !lines[i + 2].startsWith("➕")) exFa = lines[i + 2];
+            break;
+          }
+        }
+        return {
+          wrong: wrongMatch ? wrongMatch[1] : "Textbook / Literal English",
+          exEn: exEn || `${ep.idiom || "This phrase"} works great in daily talk!`,
+          exFa: exFa || ep.meaning || "کاربرد روزمره و کاملاً طبیعی در مکالمه",
+        };
+      }
+
+      async function openCarouselModal() {
+        const ep = episodes.find((e) => e.id === selectedId);
+        if (!ep) return;
+        const parsed = parseCaptionDefaults(ep);
+        document.getElementById("c-title").value = ep.title || "";
+        document.getElementById("c-wrong").value = parsed.wrong;
+        document.getElementById("c-idiom").value = ep.idiom || "";
+        document.getElementById("c-tip").value = ep.meaning || "";
+        document.getElementById("c-ex-en").value = parsed.exEn;
+        document.getElementById("c-ex-fa").value = parsed.exFa;
+        document.getElementById("c-cta").value = "این اسلاید رو Save کن و برای دوستت هم بفرست! تو کامنت بگو قبلاً کدومشو می‌گفتی؟";
+        carouselBgImg = null;
+        if (ep.thumbnail_url) {
+          try {
+            carouselBgImg = await new Promise((resolve, reject) => {
+              const i = new Image();
+              i.crossOrigin = "anonymous";
+              i.onload = () => resolve(i);
+              i.onerror = reject;
+              i.src = ep.thumbnail_url;
+            });
+          } catch (_) {}
+        }
+        document.getElementById("carousel-modal").classList.add("open");
+        renderCarouselPreviews();
+      }
+
+      function closeCarouselModal() {
+        document.getElementById("carousel-modal").classList.remove("open");
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+        const words = (text || "").trim().split(/\s+/);
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const test = cur ? cur + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines.slice(0, maxLines);
+      }
+
+      function renderCarouselSlide(canvas, idx, data) {
+        const ctx = canvas.getContext("2d");
+        const W = 1080;
+        const H = 1350;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#120d0a";
+        ctx.fillRect(0, 0, W, H);
+
+        if (carouselBgImg) {
+          const sc = Math.max(W / carouselBgImg.width, H / carouselBgImg.height);
+          const iw = carouselBgImg.width * sc;
+          const ih = carouselBgImg.height * sc;
+          ctx.save();
+          ctx.globalAlpha = idx === 0 ? 0.55 : 0.22;
+          ctx.drawImage(carouselBgImg, (W - iw) / 2, (H - ih) / 2, iw, ih);
+          ctx.restore();
+        }
+
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(18,13,10,0.72)");
+        grad.addColorStop(0.5, "rgba(18,13,10,0.65)");
+        grad.addColorStop(1, "rgba(18,13,10,0.92)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top slide counter & brand
+        ctx.direction = "ltr";
+        ctx.font = "700 28px Vazirmatn, sans-serif";
+        ctx.fillStyle = "rgba(255,250,243,0.75)";
+        ctx.textAlign = "left";
+        ctx.fillText("@english.ba.clip", 64, 78);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffb703";
+        ctx.fillText(`${idx + 1} / 5`, W - 64, 78);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        if (idx === 0) {
+          ctx.direction = "rtl";
+          ctx.font = "800 72px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#fffaf3";
+          const lines = wrapCanvasText(ctx, data.title, 900, 3);
+          const startY = 500 - ((lines.length - 1) * 52);
+          lines.forEach((ln, i) => ctx.fillText(ln, 540, startY + i * 105));
+
+          ctx.direction = "ltr";
+          ctx.font = "800 58px Vazirmatn, sans-serif";
+          const pw = Math.min(920, ctx.measureText(data.idiom).width + 90);
+          ctx.fillStyle = "#ffb703";
+          ctx.beginPath();
+          ctx.roundRect(540 - pw / 2, 760, pw, 110, 28);
+          ctx.fill();
+          ctx.fillStyle = "#1a1200";
+          ctx.fillText(data.idiom, 540, 816);
+
+          ctx.direction = "rtl";
+          ctx.font = "700 34px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#2ec4b6";
+          ctx.fillText("ورق بزن تا با مثال یاد بگیری ←", 540, 1180);
+        } else if (idx === 1) {
+          ctx.direction = "rtl";
+          ctx.font = "800 42px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ff7597";
+          ctx.fillText("❌ نگو (کتابی / غیرطبیعی):", 540, 340);
+
+          ctx.direction = "ltr";
+          ctx.fillStyle = "rgba(217, 4, 41, 0.2)";
+          ctx.strokeStyle = "#ef476f";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(100, 400, 880, 170, 28);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = "800 48px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ffe5ec";
+          ctx.fillText(data.wrong, 540, 485);
+
+          ctx.direction = "rtl";
+          ctx.font = "800 42px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#2ec4b6";
+          ctx.fillText("✅ به جاش مثل نیتیوها بگو:", 540, 720);
+
+          ctx.direction = "ltr";
+          ctx.fillStyle = "#ffb703";
+          ctx.beginPath();
+          ctx.roundRect(100, 780, 880, 180, 28);
+          ctx.fill();
+          ctx.font = "800 54px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#1a1200";
+          ctx.fillText(data.idiom, 540, 870);
+        } else if (idx === 2) {
+          ctx.direction = "rtl";
+          ctx.font = "800 40px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ffd166";
+          ctx.fillText("💡 معنی و کاربرد دقیق:", 540, 320);
+
+          ctx.direction = "ltr";
+          ctx.font = "800 66px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ffb703";
+          wrapCanvasText(ctx, data.idiom, 920, 2).forEach((ln, i) => ctx.fillText(ln, 540, 470 + i * 84));
+
+          ctx.direction = "rtl";
+          ctx.fillStyle = "rgba(46, 196, 182, 0.16)";
+          ctx.strokeStyle = "#2ec4b6";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(90, 680, 900, 260, 30);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = "800 46px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#fffaf3";
+          wrapCanvasText(ctx, data.tip, 820, 3).forEach((ln, i) => ctx.fillText(ln, 540, 770 + i * 74));
+        } else if (idx === 3) {
+          ctx.direction = "rtl";
+          ctx.font = "800 42px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ffd166";
+          ctx.fillText("📝 مثال واقعی برای جا افتادن:", 540, 300);
+
+          ctx.fillStyle = "rgba(255, 250, 243, 0.96)";
+          ctx.beginPath();
+          ctx.roundRect(80, 410, 920, 560, 34);
+          ctx.fill();
+
+          ctx.direction = "ltr";
+          ctx.font = "800 46px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#1a1412";
+          wrapCanvasText(ctx, `“${data.exEn}”`, 820, 3).forEach((ln, i) => ctx.fillText(ln, 540, 540 + i * 72));
+
+          ctx.direction = "rtl";
+          ctx.font = "700 38px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#5c4d42";
+          wrapCanvasText(ctx, data.exFa, 820, 3).forEach((ln, i) => ctx.fillText(ln, 540, 790 + i * 62));
+        } else {
+          ctx.direction = "rtl";
+          ctx.font = "800 54px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#ffb703";
+          ctx.fillText("🎯 نوبت توئه!", 540, 380);
+
+          ctx.font = "700 44px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#fffaf3";
+          wrapCanvasText(ctx, data.cta, 880, 4).forEach((ln, i) => ctx.fillText(ln, 540, 540 + i * 78));
+
+          ctx.direction = "ltr";
+          ctx.fillStyle = "#2ec4b6";
+          ctx.beginPath();
+          ctx.roundRect(240, 950, 600, 100, 50);
+          ctx.fill();
+          ctx.font = "800 38px Vazirmatn, sans-serif";
+          ctx.fillStyle = "#081c15";
+          ctx.fillText("@english.ba.clip", 540, 1000);
+        }
+      }
+
+      function getCarouselData() {
+        return {
+          title: document.getElementById("c-title").value.trim(),
+          wrong: document.getElementById("c-wrong").value.trim(),
+          idiom: document.getElementById("c-idiom").value.trim(),
+          tip: document.getElementById("c-tip").value.trim(),
+          exEn: document.getElementById("c-ex-en").value.trim(),
+          exFa: document.getElementById("c-ex-fa").value.trim(),
+          cta: document.getElementById("c-cta").value.trim(),
+        };
+      }
+
+      function renderCarouselPreviews() {
+        const data = getCarouselData();
+        for (let i = 0; i < 5; i++) {
+          renderCarouselSlide(document.getElementById(`cs-${i}`), i, data);
+        }
+      }
+
+      function downloadSingleSlide(idx) {
+        const canvas = document.getElementById(`cs-${idx}`);
+        const a = document.createElement("a");
+        a.download = `${selectedId || "episode"}-slide-${idx + 1}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        showToast(`اسلاید ${idx + 1} دانلود شد ✓`);
+      }
+
+      async function downloadCarouselZip() {
+        const btn = document.getElementById("btn-dl-carousel-zip");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال ساخت فایل ZIP...";
+        try {
+          const slides = [];
+          for (let i = 0; i < 5; i++) {
+            slides.push(document.getElementById(`cs-${i}`).toDataURL("image/png"));
+          }
+          const res = await fetch("/api/carousel/zip", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ episode_id: selectedId || "episode", slides }),
+          });
+          if (!res.ok) throw new Error("خطا در ساخت ZIP");
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${selectedId || "episode"}-carousel.zip`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("فایل ZIP هر ۵ اسلاید با موفقیت دانلود شد 📦");
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "📦 دانلود همه ۵ اسلاید (ZIP)";
+        }
+      }
+
+      function renderQueue() {
+        const list = document.getElementById("queue-list");
+        list.innerHTML = "";
+        queue.forEach((q) => {
+          const div = document.createElement("div");
+          div.className = "queue-item";
+          div.innerHTML = `
+            <div>
+              <div style="font-weight:700; font-size:14px">${q.title}</div>
+              <div style="color:var(--accent); font-size:13px; direction:ltr; text-align:right; font-weight:700">${q.idiom}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px">
+                <span class="badge badge-draft">${q.level}</span>
+                <span class="badge badge-ready">${formatLabels[q.format || "idiom"] || q.format}</span>
+              </div>
+            </div>
+            <button class="btn-danger" style="padding:6px 10px; font-size:12px" onclick="deleteQueueItem('${q.id}')">حذف</button>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      async function addQueueItem() {
+        const title = document.getElementById("q-title").value.trim();
+        const idiom = document.getElementById("q-idiom").value.trim();
+        const level = document.getElementById("q-level").value;
+        const format = document.getElementById("q-format").value;
+        if (!title || !idiom) return showToast("عنوان و اصطلاح را وارد کنید.", true);
+        await fetch("/api/queue", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, idiom, level, format }),
+        });
+        document.getElementById("q-title").value = "";
+        document.getElementById("q-idiom").value = "";
+        showToast("ایده به صف اضافه شد ✓");
+        await loadData();
+      }
+
+      async function deleteQueueItem(id) {
+        await fetch(`/api/queue/${id}`, { method: "DELETE" });
+        await loadData();
+      }
+
+      function openSettings() {
+        document.getElementById("settings-modal").classList.add("open");
+      }
+      function closeSettings() {
+        document.getElementById("settings-modal").classList.remove("open");
+      }
+
+      async function saveSettings() {
+        const token = document.getElementById("s-token").value;
+        const chat = document.getElementById("s-chat").value;
+        await fetch("/api/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            telegram_bot_token: token,
+            telegram_chat_id: chat,
+          }),
+        });
+        document.getElementById("s-token").value = "";
+        showToast("تنظیمات ذخیره شد ✓");
+        closeSettings();
+        await loadData();
+      }
+
+      async function testTelegram() {
+        const token = document.getElementById("s-token").value;
+        if (token.trim()) {
+          await fetch("/api/settings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ telegram_bot_token: token }),
+          });
+        }
+        try {
+          const res = await fetch("/api/telegram/test", { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail);
+          showToast(`اتصال موفق! ربات: @${data.bot_username}`);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>

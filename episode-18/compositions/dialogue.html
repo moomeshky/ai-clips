@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Vazirmatn", sans-serif; background: #120d0a; }
+    .dlg-layer { position: absolute; inset: 0; }
+    .dlg-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .dlg-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,10,8,0.82) 0%, rgba(14,10,8,0.34) 40%, rgba(14,10,8,0.06) 66%, rgba(14,10,8,0.42) 100%);
+    }
+    .bubble-wrap { position: absolute; top: 205px; left: 72px; right: 190px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .speaker-row { display: flex; align-items: center; gap: 12px; }
+    .speaker-pill { padding: 10px 26px; border-radius: 999px; font-size: 30px; font-weight: 700; direction: rtl; }
+    .speaker-sara { background: #ffb703; color: #1f1300; }
+    .speaker-driver { background: #2ec4b6; color: #081c15; }
+    .wave { display: flex; align-items: center; gap: 5px; height: 28px; }
+    .wave-bar { width: 6px; height: 10px; border-radius: 99px; background: #ffd166; }
+    .speech-bubble {
+      width: 100%; background: rgba(255, 250, 243, 0.96); color: #1a1412; border-radius: 32px; padding: 26px 32px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.5); text-align: center; display: flex; flex-direction: column; gap: 14px;
+    }
+    .en-line { font-size: 38px; font-weight: 800; line-height: 1.35; direction: ltr; color: #1a1412; }
+    .idiom-highlight {
+      display: inline-block; background: #ffb703; color: #1f1300; padding: 2px 14px; border-radius: 12px;
+    }
+    .fa-sub { font-size: 32px; font-weight: 700; color: #5c4d42; direction: rtl; }
+    .driver-reaction {
+      background: rgba(18, 13, 10, 0.88); border: 2px solid #2ec4b6; color: #fffaf3;
+      padding: 18px 30px; border-radius: 26px; font-size: 34px; font-weight: 800; direction: rtl;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+    }
+    .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,0.5) 0%, rgba(255,183,3,0) 70%); pointer-events: none; }
+    .db2 { width: 130px; height: 130px; top: 880px; right: 130px; }
+  </style>
+
+  <div id="root" data-composition-id="dialogue" data-width="1080" data-height="1920">
+    <!-- Single Veo video from 10.0s to 20.0s (1s before 2nd repeat + driver reaction) -->
+    <video
+      id="dlg-vid"
+      class="clip dlg-bg"
+      src="assets/video/sara.mp4"
+      data-media-start="10.0"
+      data-start="0"
+      data-duration="10.0"
+      data-has-audio="true"
+      playsinline
+      data-layout-allow-overflow
+    ></video>
+
+    <div class="dlg-layer">
+      <div class="dlg-scrim"></div>
+      <div id="dlg-b2" class="bokeh db2"></div>
+
+      <!-- Beat A: Sara speaking (0.0s - 3.9s) -->
+      <div id="sara-beat" class="clip bubble-wrap" data-start="0" data-duration="3.9">
+        <div class="speaker-row">
+          <div class="speaker-pill speaker-sara">👩 سارا (Sara)</div>
+          <div class="wave">
+            <span id="w2-a" class="wave-bar"></span>
+            <span id="w2-b" class="wave-bar"></span>
+            <span id="w2-c" class="wave-bar"></span>
+            <span id="w2-d" class="wave-bar"></span>
+          </div>
+        </div>
+        <div id="dlg-bub" class="speech-bubble">
+          <div class="en-line">
+            “Excuse me, could you <span id="dlg-idiom-highlight" class="idiom-highlight">pull over right here</span>?”
+          </div>
+          <div class="fa-sub">ببخشید، می‌شه همین‌جا کنار بزنین؟</div>
+        </div>
+      </div>
+
+      <!-- Beat B: Funny taxi driver reaction (4.0s - 10.0s) -->
+      <div id="driver-beat" class="clip bubble-wrap" data-start="4.0" data-duration="6.0">
+        <div class="speaker-pill speaker-driver">🚕 راننده تاکسی</div>
+        <div id="driver-box" class="driver-reaction">🤔 این الان چی گفت؟! 😅</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dlg-vid", { scale: 1.0 }, { scale: 1.04, duration: 1.4, ease: "sine.inOut" }, 0);
+    tl.to("#dlg-vid", { scale: 1.08, y: -10, duration: 0.4, ease: "power2.out" }, 1.4);
+    tl.to("#dlg-vid", { scale: 1.02, y: 0, duration: 8.2, ease: "sine.out" }, 1.8);
+    tl.fromTo("#dlg-b2", { y: 25, opacity: 0.2 }, { y: -40, opacity: 0.7, duration: 10.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#dlg-bub", { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.26, ease: "back.out(1.6)" }, 0.25);
+    ["#w2-a", "#w2-b", "#w2-c", "#w2-d"].forEach((sel, idx) => {
+      tl.fromTo(sel, { scaleY: 0.6 }, { scaleY: 2.3, duration: 0.26, repeat: 11, yoyo: true, ease: "sine.inOut" }, 0.35 + idx * 0.07);
+    });
+    tl.to("#dlg-idiom-highlight", { scale: 1.08, duration: 0.25, ease: "back.out(2.0)" }, 1.5);
+    tl.to("#dlg-idiom-highlight", { scale: 1.0, duration: 0.2, ease: "power2.out" }, 1.8);
+    tl.fromTo("#driver-box", { opacity: 0, scale: 0.85, y: 16 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 4.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["dialogue"] = tl;
+  </script>
+</template>

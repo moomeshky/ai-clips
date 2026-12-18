@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-ExtraBold.ttf") format("truetype"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Vazirmatn", sans-serif; background: #120d0a; }
+    .bd-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .bd-overlay { position: absolute; inset: 0; background: rgba(16, 11, 8, 0.84); }
+    .bd-stage { position: absolute; top: 220px; left: 72px; right: 190px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+    .bd-pill { background: rgba(255, 183, 3, 0.16); border: 2px solid #ffb703; color: #ffd166; font-size: 32px; font-weight: 700; padding: 12px 32px; border-radius: 999px; direction: rtl; }
+    .bd-card { width: 100%; background: rgba(34, 25, 20, 0.95); border: 3px solid rgba(255, 183, 3, 0.55); border-radius: 36px; padding: 44px 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
+    .bd-idiom { font-size: 52px; font-weight: 800; color: #ffb703; direction: ltr; letter-spacing: -0.02em; line-height: 1.25; }
+    .bd-ipa { font-size: 28px; font-weight: 400; color: #cdb8a5; direction: ltr; }
+    .bd-divider { width: 140px; height: 4px; border-radius: 4px; background: rgba(255, 183, 3, 0.45); margin: 6px 0; }
+    .bd-meaning { font-size: 38px; font-weight: 800; color: #fffaf3; direction: rtl; line-height: 1.4; }
+    .bd-tip { width: 100%; background: rgba(46, 196, 182, 0.14); border: 2px solid rgba(46, 196, 182, 0.65); border-radius: 26px; padding: 26px 32px; color: #e2f9f6; font-size: 32px; font-weight: 700; line-height: 1.5; direction: rtl; }
+  </style>
+
+  <div id="root" data-composition-id="breakdown" data-width="1080" data-height="1920">
+    <img id="bd-bg-img" class="bd-bg" src="assets/images/bridge_sara.jpg" alt="" data-layout-allow-overflow />
+    <div class="bd-overlay"></div>
+
+    <div class="bd-stage">
+      <div class="bd-pill">✨ جواب نیتیو و خونسرد</div>
+      <div id="bd-main-card" class="bd-card">
+        <div id="bd-idiom-txt" class="bd-idiom" data-var-text="idiom">I'll cross that bridge when I come to it!</div>
+        <div class="bd-ipa">/aɪl krɔːs ðæt brɪdʒ wɛn aɪ kʌm tuː ɪt/</div>
+        <div class="bd-divider"></div>
+        <div class="bd-meaning" data-var-text="idiomMeaning">وقتش برسه بهش فکر می‌کنم! / حالا کو تا اون موقع!</div>
+      </div>
+      <div id="bd-tip-box" class="bd-tip">
+        💡 جواب مودبانه و باحال برای وقتی که نمی‌خوای از الان درگیر یه موضوعِ آینده بشی!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bd-bg-img", { scale: 1.03, x: -10 }, { scale: 1.1, x: 10, duration: 6.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#bd-main-card", { opacity: 0, scale: 0.9, y: 28 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 0.08);
+    tl.fromTo("#bd-tip-box", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.4);
+    tl.to("#bd-idiom-txt", { scale: 1.05, duration: 0.3, ease: "power2.out" }, 1.2);
+    tl.to("#bd-idiom-txt", { scale: 1.0, duration: 0.3, ease: "power2.inOut" }, 1.5);
+    tl.to("#bd-tip-box", { scale: 1.04, duration: 0.3, ease: "power2.out" }, 3.4);
+    tl.to("#bd-tip-box", { scale: 1.0, duration: 0.3, ease: "power2.inOut" }, 3.7);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["breakdown"] = tl;
+  </script>
+</template>
