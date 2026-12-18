@@ -113,6 +113,8 @@ def compute_format_stats(episodes_list: list) -> dict:
                 "save_rate": 0.0,
                 "comment_rate": 0.0,
                 "total_follows": 0,
+                "avg_watch_sec": None,
+                "avg_hook_retention_pct": None,
             }
             continue
         total_views = sum(e["insights"]["views"] for e in tracked)
@@ -120,6 +122,16 @@ def compute_format_stats(episodes_list: list) -> dict:
         total_saves = sum(e["insights"].get("saves", 0) for e in tracked)
         total_comments = sum(e["insights"].get("comments", 0) for e in tracked)
         total_follows = sum(e["insights"].get("follows", 0) for e in tracked)
+        watch_vals = [
+            float(e["insights"]["avg_watch_sec"])
+            for e in tracked
+            if e["insights"].get("avg_watch_sec") is not None
+        ]
+        hook_vals = [
+            float(e["insights"]["hook_retention_pct"])
+            for e in tracked
+            if e["insights"].get("hook_retention_pct") is not None
+        ]
         stats[fmt] = {
             "count": len(tracked),
             "avg_views": round(total_views / len(tracked)),
@@ -127,6 +139,8 @@ def compute_format_stats(episodes_list: list) -> dict:
             "save_rate": round((total_saves / total_views) * 100, 2) if total_views else 0.0,
             "comment_rate": round((total_comments / total_views) * 100, 2) if total_views else 0.0,
             "total_follows": total_follows,
+            "avg_watch_sec": round(sum(watch_vals) / len(watch_vals), 2) if watch_vals else None,
+            "avg_hook_retention_pct": round(sum(hook_vals) / len(hook_vals), 2) if hook_vals else None,
         }
     return stats
 
@@ -294,10 +308,13 @@ def generate_caption(episode_id: str):
 ساختار کپشن:
 1. یک خط هوک کوتاه و تیز با یک ایموجی مرتبط (از جملات تکراری پرهیز کن)
 2. توضیح کوتاه و صمیمی + یک مثال کاربردی انگلیسی و ترجمه فارسی روان
-3. یک خط کوتاه محرک Share طبیعی (مثلاً: «📩 بفرست برای اون دوستت که همیشه...»)
-4. یک محرک کامنت بسیار آسان و کم‌اصطکاک (انتخاب یک‌کلمه‌ای، ۱ یا ۲، جای خالی کوتاه، یا کلمه کلیدی برای گرفتن فایل/لیست) — بدون اصرار مصنوعی به لایک/سیو/فالو
-5. در خط آخر: «➕ @english.ba.clip»
-6. دقیقاً 4 یا 5 هشتگ متنوع و مرتبط با همین موضوع (ترکیبی از فارسی و انگلیسی، نه هشتگ‌های تکراری و کلیشه‌ای)
+3. یک خط کوتاه و طبیعی برای **Save** با دلیل واقعی برای تمرین بعدی (مثلاً: «🔖 ذخیره کن که دفعه بعدی تو [موقعیت مرتبط] سریع مرور کنی!»)
+4. یک خط کوتاه محرک **Share** طبیعی (مثلاً: «📩 بفرست برای اون دوستت که همیشه...»)
+5. یک محرک **Comment** بسیار آسان و کم‌اصطکاک — متناسب با موضوع این قسمت یکی از این دو مدل را انتخاب کن:
+   - مدل **Comment-to-DM**: دعوت به کامنت کردن یک کلمه کلیدی ساده فارسی مرتبط با همین موضوع برای گرفتن خلاصه/چیت‌شیت یا تمرین بیشتر در دایرکت (مثلاً: «کلمه «[کلمه مرتبط]» رو کامنت کن تا خلاصه و مثال‌های بیشترش برات بیاد»)
+   - یا یک سؤال کامنتی فوق‌ساده یک‌کلمه‌ای / انتخاب ۱ یا ۲ (بدون اصرار کلیشه‌ای به لایک یا فالو)
+6. در خط آخر: «➕ @english.ba.clip»
+7. دقیقاً 4 یا 5 هشتگ متنوع و مرتبط با همین موضوع (ترکیبی از فارسی و انگلیسی، نه هشتگ‌های تکراری و کلیشه‌ای)
 فقط خود کپشن را خروجی بده بدون توضیح اضافه."""
 
     last_err = None

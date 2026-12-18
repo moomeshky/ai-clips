@@ -439,12 +439,12 @@
       }
       .insights-grid {
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 8px;
       }
       @media (max-width: 900px) {
         .insights-grid {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
         }
       }
       .insights-grid input {
@@ -587,7 +587,7 @@
           <button class="btn-secondary" onclick="openSettings()">⚙️ تنظیمات تلگرام</button>
         </div>
       </header>
-
+​
       <div class="main-grid">
         <!-- Sidebar: Episodes List -->
         <aside class="card">
@@ -599,13 +599,13 @@
           </div>
           <div id="episode-list" class="episode-list"></div>
         </aside>
-
+​
         <!-- Main Studio -->
         <main class="card">
           <div id="studio-empty" style="text-align: center; padding: 60px 20px; color: var(--muted); display: none">
             یک اپیزود را از لیست سمت راست انتخاب کنید.
           </div>
-
+​
           <div id="studio-content" class="workspace-grid">
             <!-- Video Preview -->
             <div>
@@ -618,7 +618,7 @@
               </div>
               <div id="ep-ig-time" style="font-size: 12px; color: var(--success); margin-top: 4px; padding: 0 4px"></div>
             </div>
-
+​
             <!-- Editor & Telegram Actions -->
             <div>
               <div class="form-grid">
@@ -666,7 +666,7 @@
                   </select>
                 </div>
               </div>
-
+​
               <div class="field">
                 <label>کپشن اینستاگرام + هشتگ‌ها (همراه ویدیو به تلگرام ارسال می‌شود)</label>
                 <textarea id="f-caption" oninput="updateCharCount()"></textarea>
@@ -675,12 +675,12 @@
                 <span id="char-count">0 کاراکتر</span>
                 <span>کپشن بالای ۱۰۲۴ کاراکتر در تلگرام به‌صورت پیام جداگانه ارسال می‌شود.</span>
               </div>
-
+​
               <div id="publish-banner" style="display: none; margin-bottom: 14px; padding: 14px 18px; border-radius: 14px; background: rgba(46, 196, 182, 0.16); border: 1px solid var(--success); color: #d8fff9; font-weight: 700; font-size: 14px; justify-content: space-between; align-items: center;">
                 <span id="publish-banner-text"></span>
                 <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px" onclick="document.getElementById('publish-banner').style.display='none'">✕</button>
               </div>
-
+​
               <div class="action-row">
                 <button id="btn-send-tg" class="btn-telegram" onclick="sendToTelegram()">
                   ✈️ ارسال به تلگرام
@@ -693,7 +693,7 @@
                 <button class="btn-secondary" onclick="copyCaption()">📋 کپی کپشن</button>
                 <button class="btn-accent" onclick="saveEpisodeMeta()">💾 ذخیره</button>
               </div>
-
+​
               <!-- Per-Episode Insights Tracker -->
               <div class="insights-box">
                 <div class="insights-box-head">
@@ -727,6 +727,14 @@
                     <label>فالوور جدید</label>
                     <input id="ins-follows" type="number" min="0" placeholder="0" oninput="renderEpisodeKpis()" />
                   </div>
+                  <div class="field">
+                    <label>میانگین زمان تماشا (ثانیه)</label>
+                    <input id="ins-avg-watch" type="number" min="0" step="0.1" placeholder="مثلاً 14.5" oninput="renderEpisodeKpis()" />
+                  </div>
+                  <div class="field">
+                    <label>درصد ماندگاری هوک (٪)</label>
+                    <input id="ins-hook-retention" type="number" min="0" max="100" step="0.1" placeholder="مثلاً 68" oninput="renderEpisodeKpis()" />
+                  </div>
                 </div>
                 <div id="ins-kpi-bar" class="kpi-bar"></div>
               </div>
@@ -734,7 +742,7 @@
           </div>
         </main>
       </div>
-
+​
       <!-- Insights & Format Performance Overview -->
       <section class="card queue-section" id="insights-overview">
         <div class="card-title">
@@ -745,7 +753,7 @@
         <div id="diag-banner" class="diag-banner"></div>
         <div id="format-stats-grid" class="format-stats-grid"></div>
       </section>
-
+​
       <!-- Content Queue / Ideas -->
       <section class="card queue-section">
         <div class="card-title">
@@ -768,7 +776,7 @@
         <div id="queue-list" class="queue-list"></div>
       </section>
     </div>
-
+​
     <!-- Carousel 5-Slide Generator Modal -->
     <div id="carousel-modal" class="modal-backdrop">
       <div class="modal" style="max-width: 920px; max-height: 92vh; overflow-y: auto">
@@ -819,7 +827,7 @@
         </div>
       </div>
     </div>
-
+​
     <!-- Settings Modal -->
     <div id="settings-modal" class="modal-backdrop">
       <div class="modal" style="max-width: 580px; max-height: 90vh; overflow-y: auto">
@@ -845,29 +853,29 @@
         </div>
       </div>
     </div>
-
+​
     <div id="toast" class="toast"></div>
-
+​
     <script>
       let episodes = [];
       let queue = [];
       let accountInsights = {};
       let formatStats = {};
       let selectedId = null;
-
+​
       const statusLabels = {
         ready: "آماده ارسال",
         sent_telegram: "ارسال شده به تلگرام",
         published_instagram: "منتشر شده در اینستاگرام",
         draft: "پیش‌نویس",
       };
-
+​
       const formatLabels = {
         idiom: "🎬 اصطلاح واقعی",
         challenge: "⏱️ چالش ۲ ثانیه‌ای (زیر ۵ ثانیه)",
         compare: "⚡ مبتدی vs نیتیو",
       };
-
+​
       let toastTimer = null;
       function showToast(msg, isError = false) {
         const el = document.getElementById("toast");
@@ -877,13 +885,13 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove("show"), 6000);
       }
-
+​
       function showBanner(msg) {
         const b = document.getElementById("publish-banner");
         document.getElementById("publish-banner-text").textContent = msg;
         b.style.display = "flex";
       }
-
+​
       async function loadData() {
         const [epRes, setRes] = await Promise.all([
           fetch("/api/episodes").then((r) => r.json()),
@@ -897,7 +905,7 @@
         document.getElementById("stat-tg").textContent =
           setRes.has_telegram_token && setRes.telegram_chat_id ? "متصل" : "نیاز به تنظیم";
         document.getElementById("s-chat").value = setRes.telegram_chat_id || "";
-
+​
         renderEpisodes();
         renderInsightsOverview();
         renderQueue();
@@ -907,7 +915,7 @@
           selectEpisode(selectedId);
         }
       }
-
+​
       function renderEpisodes() {
         const list = document.getElementById("episode-list");
         list.innerHTML = "";
@@ -930,7 +938,7 @@
           list.appendChild(div);
         });
       }
-
+​
       function selectEpisode(id) {
         selectedId = id;
         renderEpisodes();
@@ -963,15 +971,17 @@
         document.getElementById("ins-shares").value = ins.shares ?? "";
         document.getElementById("ins-saves").value = ins.saves ?? "";
         document.getElementById("ins-follows").value = ins.follows ?? "";
+        document.getElementById("ins-avg-watch").value = ins.avg_watch_sec ?? "";
+        document.getElementById("ins-hook-retention").value = ins.hook_retention_pct ?? "";
         renderEpisodeKpis();
         updateCharCount();
       }
-
+​
       function updateCharCount() {
         const len = document.getElementById("f-caption").value.length;
         document.getElementById("char-count").textContent = `${len} کاراکتر`;
       }
-
+​
       async function saveEpisodeMeta(silent = false) {
         if (!selectedId) return;
         const payload = {
@@ -993,7 +1003,7 @@
           await loadData();
         }
       }
-
+​
       async function generateCaption() {
         if (!selectedId) return;
         await saveEpisodeMeta(true);
@@ -1014,13 +1024,13 @@
           btn.textContent = "✨ تولید کپشن با Gemini";
         }
       }
-
+​
       function copyCaption() {
         const text = document.getElementById("f-caption").value;
         navigator.clipboard.writeText(text);
         showToast("کپشن در کلیپ‌بورد کپی شد 📋");
       }
-
+​
       async function sendToTelegram() {
         if (!selectedId) return;
         await saveEpisodeMeta(true);
@@ -1041,7 +1051,7 @@
           btn.textContent = "✈️ ارسال به تلگرام";
         }
       }
-
+​
       function updateBgmPreview(stopOnly = false) {
         const audio = document.getElementById("bgm-preview-audio");
         const btn = document.getElementById("btn-bgm-play");
@@ -1052,7 +1062,7 @@
         audio.volume = 0.5;
         if (stopOnly) return;
       }
-
+​
       function toggleBgmPlay() {
         const audio = document.getElementById("bgm-preview-audio");
         const btn = document.getElementById("btn-bgm-play");
@@ -1064,7 +1074,7 @@
           btn.textContent = "▶️";
         }
       }
-
+​
       async function downloadReelsCover() {
         const ep = episodes.find((e) => e.id === selectedId);
         if (!ep) return;
@@ -1072,10 +1082,10 @@
         canvas.width = 1080;
         canvas.height = 1920;
         const ctx = canvas.getContext("2d");
-
+​
         ctx.fillStyle = "#120d0a";
         ctx.fillRect(0, 0, 1080, 1920);
-
+​
         if (ep.thumbnail_url) {
           try {
             const img = await new Promise((resolve, reject) => {
@@ -1091,7 +1101,7 @@
             ctx.drawImage(img, (1080 - w) / 2, (1920 - h) / 2, w, h);
           } catch (_) {}
         }
-
+​
         const grad = ctx.createLinearGradient(0, 0, 0, 1920);
         grad.addColorStop(0, "rgba(14,10,8,0.82)");
         grad.addColorStop(0.45, "rgba(14,10,8,0.52)");
@@ -1099,12 +1109,12 @@
         grad.addColorStop(1, "rgba(14,10,8,0.92)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 1080, 1920);
-
+​
         const title = (document.getElementById("f-title").value || ep.title || "").trim();
         const idiom = (document.getElementById("f-idiom").value || ep.idiom || "").trim();
         const fmt = document.getElementById("f-format").value || "idiom";
         const badgeText = formatLabels[fmt] || "🎬 آموزش زبان";
-
+​
         // Format badge
         ctx.font = "700 36px Vazirmatn, sans-serif";
         ctx.textAlign = "center";
@@ -1119,7 +1129,7 @@
         ctx.stroke();
         ctx.fillStyle = "#ffd166";
         ctx.fillText(badgeText, 540, 578);
-
+​
         // Big Persian Title (centered in 4:5 profile grid safe zone)
         ctx.font = "800 76px Vazirmatn, sans-serif";
         ctx.fillStyle = "#fffaf3";
@@ -1141,7 +1151,7 @@
         lines.slice(0, 3).forEach((ln, idx) => {
           ctx.fillText(ln, 540, 740 + idx * 104);
         });
-
+​
         // English idiom pill
         ctx.shadowBlur = 0;
         const idiomY = 740 + Math.min(lines.length, 3) * 104 + 60;
@@ -1153,41 +1163,55 @@
         ctx.fill();
         ctx.fillStyle = "#1a1200";
         ctx.fillText(idiom, 540, idiomY + 60);
-
+​
         // Brand handle
         ctx.font = "700 34px Vazirmatn, sans-serif";
         ctx.fillStyle = "rgba(255,250,243,0.9)";
         ctx.fillText("@english.ba.clip", 540, 1340);
-
+​
         const a = document.createElement("a");
         a.download = `${ep.id}-reels-cover.png`;
         a.href = canvas.toDataURL("image/png");
         a.click();
         showToast("کاور ریلز ۹:۱۶ با موفقیت دانلود شد 🖼️");
       }
-
+​
       function renderEpisodeKpis() {
         const views = Number(document.getElementById("ins-views").value || 0);
         const comments = Number(document.getElementById("ins-comments").value || 0);
         const shares = Number(document.getElementById("ins-shares").value || 0);
         const saves = Number(document.getElementById("ins-saves").value || 0);
+        const avgWatchRaw = document.getElementById("ins-avg-watch").value.trim();
+        const hookRetRaw = document.getElementById("ins-hook-retention").value.trim();
+        const avgWatch = avgWatchRaw === "" ? null : Number(avgWatchRaw);
+        const hookRet = hookRetRaw === "" ? null : Number(hookRetRaw);
         const bar = document.getElementById("ins-kpi-bar");
-        if (!views) {
+        if (!views && avgWatch === null && hookRet === null) {
           bar.innerHTML = `<span class="kpi-chip">برای مقایسه دقیق‌تر فرمت‌ها، آمار این ریلز را از Insights اینستاگرام وارد کنید.</span>`;
           return;
         }
-        const savePct = ((saves / views) * 100).toFixed(2);
-        const sharePct = ((shares / views) * 100).toFixed(2);
-        const commPct = ((comments / views) * 100).toFixed(2);
-        bar.innerHTML = `
-          <span class="kpi-chip ${savePct >= 1 ? "good" : "warn"}">🔖 نرخ Save: ${savePct}%</span>
-          <span class="kpi-chip ${sharePct >= 0.8 ? "good" : "low"}">📤 نرخ Share: ${sharePct}% ${sharePct < 0.8 ? "(نیاز به تقویت)" : ""}</span>
-          <span class="kpi-chip ${commPct >= 0.3 ? "good" : "low"}">💬 نرخ Comment: ${commPct}% ${commPct < 0.3 ? "(محرک کامنت آسان بگذارید)" : ""}</span>
-        `;
+        const chips = [];
+        if (views) {
+          const savePct = ((saves / views) * 100).toFixed(2);
+          const sharePct = ((shares / views) * 100).toFixed(2);
+          const commPct = ((comments / views) * 100).toFixed(2);
+          chips.push(`<span class="kpi-chip ${savePct >= 1 ? "good" : "warn"}">🔖 نرخ Save: ${savePct}%</span>`);
+          chips.push(`<span class="kpi-chip ${sharePct >= 0.8 ? "good" : "low"}">📤 نرخ Share: ${sharePct}% ${sharePct < 0.8 ? "(نیاز به تقویت)" : ""}</span>`);
+          chips.push(`<span class="kpi-chip ${commPct >= 0.3 ? "good" : "low"}">💬 نرخ Comment: ${commPct}% ${commPct < 0.3 ? "(محرک کامنت آسان بگذارید)" : ""}</span>`);
+        }
+        if (avgWatch !== null && !Number.isNaN(avgWatch)) {
+          chips.push(`<span class="kpi-chip ${avgWatch >= 14 ? "good" : avgWatch >= 9 ? "warn" : "low"}">⏱ میانگین تماشا: ${avgWatch.toFixed(1)}s</span>`);
+        }
+        if (hookRet !== null && !Number.isNaN(hookRet)) {
+          chips.push(`<span class="kpi-chip ${hookRet >= 65 ? "good" : hookRet >= 45 ? "warn" : "low"}">🪝 ماندگاری هوک: ${hookRet.toFixed(1)}%</span>`);
+        }
+        bar.innerHTML = chips.join("");
       }
-
+​
       async function saveEpisodeInsights() {
         if (!selectedId) return;
+        const avgWatchRaw = document.getElementById("ins-avg-watch").value.trim();
+        const hookRetRaw = document.getElementById("ins-hook-retention").value.trim();
         const payload = {
           views: Number(document.getElementById("ins-views").value || 0),
           likes: Number(document.getElementById("ins-likes").value || 0),
@@ -1195,6 +1219,8 @@
           shares: Number(document.getElementById("ins-shares").value || 0),
           saves: Number(document.getElementById("ins-saves").value || 0),
           follows: Number(document.getElementById("ins-follows").value || 0),
+          avg_watch_sec: avgWatchRaw === "" ? null : Number(avgWatchRaw),
+          hook_retention_pct: hookRetRaw === "" ? null : Number(hookRetRaw),
         };
         const res = await fetch(`/api/episodes/${selectedId}/insights`, {
           method: "POST",
@@ -1208,7 +1234,7 @@
           showToast("خطا در ذخیره آمار", true);
         }
       }
-
+​
       function renderInsightsOverview() {
         const ai = accountInsights || {};
         document.getElementById("ins-period-badge").textContent = ai.period || "30 Days";
@@ -1223,31 +1249,34 @@
         document.getElementById("baseline-grid").innerHTML = tiles
           .map((t) => `<div class="stat-tile"><div class="val">${t.val}</div><div class="lbl">${t.lbl}</div></div>`)
           .join("");
-
+​
         const views = ai.views || 0;
         const savePct = views ? (((ai.saves || 0) / views) * 100).toFixed(2) : "0";
         const sharePct = views ? (((ai.shares || 0) / views) * 100).toFixed(2) : "0";
         const commPct = views ? (((ai.comments || 0) / views) * 100).toFixed(2) : "0";
         document.getElementById("diag-banner").innerHTML =
           `💡 <b>تشخیص پیج:</b> ریچ شما عالی است (میانگین ~${ai.reels ? Math.round(views / ai.reels).toLocaleString() : 0} بازدید در هر ریلز) و نرخ <b>Save (${savePct}%)</b> قوی است. گلوگاه رشد تصاعدی، بالا بردن <b>Share (${sharePct}%)</b> با موقعیت‌های ایرانی و <b>Comment (${commPct}%)</b> با پرسش‌های یک‌کلمه‌ای است.`;
-
+​
         const fmtKeys = ["idiom", "challenge", "compare"];
         document.getElementById("format-stats-grid").innerHTML = fmtKeys
           .map((k) => {
-            const st = formatStats[k] || { count: 0, avg_views: 0, share_rate: 0, save_rate: 0, comment_rate: 0 };
+            const st = formatStats[k] || { count: 0, avg_views: 0, share_rate: 0, save_rate: 0, comment_rate: 0, avg_watch_sec: null, avg_hook_retention_pct: null };
+            const watchText = st.avg_watch_sec != null ? `${st.avg_watch_sec}s` : "—";
+            const hookText = st.avg_hook_retention_pct != null ? `${st.avg_hook_retention_pct}%` : "—";
             return `
               <div class="format-stat-card">
                 <div style="font-weight:800; font-size:14px; margin-bottom:6px">${formatLabels[k] || k}</div>
                 <div style="font-size:12.5px; color:var(--muted)">
                   تعداد ثبت‌شده: <b style="color:var(--text)">${st.count}</b> · میانگین بازدید: <b style="color:var(--accent)">${st.avg_views.toLocaleString()}</b><br/>
-                  Save: <b style="color:var(--success)">${st.save_rate}%</b> · Share: <b style="color:var(--text)">${st.share_rate}%</b> · Comment: <b style="color:var(--text)">${st.comment_rate}%</b>
+                  Save: <b style="color:var(--success)">${st.save_rate}%</b> · Share: <b style="color:var(--text)">${st.share_rate}%</b> · Comment: <b style="color:var(--text)">${st.comment_rate}%</b><br/>
+                  تماشا: <b style="color:var(--text)">${watchText}</b> · ماندگاری هوک: <b style="color:var(--text)">${hookText}</b>
                 </div>
               </div>
             `;
           })
           .join("");
       }
-
+​
       let carouselBgImg = null;
       function parseCaptionDefaults(ep) {
         const cap = ep.caption || "";
@@ -1271,7 +1300,7 @@
           exFa: exFa || ep.meaning || "کاربرد روزمره و کاملاً طبیعی در مکالمه",
         };
       }
-
+​
       async function openCarouselModal() {
         const ep = episodes.find((e) => e.id === selectedId);
         if (!ep) return;
@@ -1298,11 +1327,11 @@
         document.getElementById("carousel-modal").classList.add("open");
         renderCarouselPreviews();
       }
-
+​
       function closeCarouselModal() {
         document.getElementById("carousel-modal").classList.remove("open");
       }
-
+​
       function wrapCanvasText(ctx, text, maxWidth, maxLines) {
         const words = (text || "").trim().split(/\s+/);
         const lines = [];
@@ -1319,7 +1348,7 @@
         if (cur) lines.push(cur);
         return lines.slice(0, maxLines);
       }
-
+​
       function renderCarouselSlide(canvas, idx, data) {
         const ctx = canvas.getContext("2d");
         const W = 1080;
@@ -1327,7 +1356,7 @@
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = "#120d0a";
         ctx.fillRect(0, 0, W, H);
-
+​
         if (carouselBgImg) {
           const sc = Math.max(W / carouselBgImg.width, H / carouselBgImg.height);
           const iw = carouselBgImg.width * sc;
@@ -1337,14 +1366,14 @@
           ctx.drawImage(carouselBgImg, (W - iw) / 2, (H - ih) / 2, iw, ih);
           ctx.restore();
         }
-
+​
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, "rgba(18,13,10,0.72)");
         grad.addColorStop(0.5, "rgba(18,13,10,0.65)");
         grad.addColorStop(1, "rgba(18,13,10,0.92)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
-
+​
         // Top slide counter & brand
         ctx.direction = "ltr";
         ctx.font = "700 28px Vazirmatn, sans-serif";
@@ -1354,10 +1383,10 @@
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffb703";
         ctx.fillText(`${idx + 1} / 5`, W - 64, 78);
-
+​
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-
+​
         if (idx === 0) {
           ctx.direction = "rtl";
           ctx.font = "800 72px Vazirmatn, sans-serif";
@@ -1365,7 +1394,7 @@
           const lines = wrapCanvasText(ctx, data.title, 900, 3);
           const startY = 500 - ((lines.length - 1) * 52);
           lines.forEach((ln, i) => ctx.fillText(ln, 540, startY + i * 105));
-
+​
           ctx.direction = "ltr";
           ctx.font = "800 58px Vazirmatn, sans-serif";
           const pw = Math.min(920, ctx.measureText(data.idiom).width + 90);
@@ -1375,7 +1404,7 @@
           ctx.fill();
           ctx.fillStyle = "#1a1200";
           ctx.fillText(data.idiom, 540, 816);
-
+​
           ctx.direction = "rtl";
           ctx.font = "700 34px Vazirmatn, sans-serif";
           ctx.fillStyle = "#2ec4b6";
@@ -1385,7 +1414,7 @@
           ctx.font = "800 42px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ff7597";
           ctx.fillText("❌ نگو (کتابی / غیرطبیعی):", 540, 340);
-
+​
           ctx.direction = "ltr";
           ctx.fillStyle = "rgba(217, 4, 41, 0.2)";
           ctx.strokeStyle = "#ef476f";
@@ -1397,12 +1426,12 @@
           ctx.font = "800 48px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ffe5ec";
           ctx.fillText(data.wrong, 540, 485);
-
+​
           ctx.direction = "rtl";
           ctx.font = "800 42px Vazirmatn, sans-serif";
           ctx.fillStyle = "#2ec4b6";
           ctx.fillText("✅ به جاش مثل نیتیوها بگو:", 540, 720);
-
+​
           ctx.direction = "ltr";
           ctx.fillStyle = "#ffb703";
           ctx.beginPath();
@@ -1416,12 +1445,12 @@
           ctx.font = "800 40px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ffd166";
           ctx.fillText("💡 معنی و کاربرد دقیق:", 540, 320);
-
+​
           ctx.direction = "ltr";
           ctx.font = "800 66px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ffb703";
           wrapCanvasText(ctx, data.idiom, 920, 2).forEach((ln, i) => ctx.fillText(ln, 540, 470 + i * 84));
-
+​
           ctx.direction = "rtl";
           ctx.fillStyle = "rgba(46, 196, 182, 0.16)";
           ctx.strokeStyle = "#2ec4b6";
@@ -1438,17 +1467,17 @@
           ctx.font = "800 42px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ffd166";
           ctx.fillText("📝 مثال واقعی برای جا افتادن:", 540, 300);
-
+​
           ctx.fillStyle = "rgba(255, 250, 243, 0.96)";
           ctx.beginPath();
           ctx.roundRect(80, 410, 920, 560, 34);
           ctx.fill();
-
+​
           ctx.direction = "ltr";
           ctx.font = "800 46px Vazirmatn, sans-serif";
           ctx.fillStyle = "#1a1412";
           wrapCanvasText(ctx, `“${data.exEn}”`, 820, 3).forEach((ln, i) => ctx.fillText(ln, 540, 540 + i * 72));
-
+​
           ctx.direction = "rtl";
           ctx.font = "700 38px Vazirmatn, sans-serif";
           ctx.fillStyle = "#5c4d42";
@@ -1458,11 +1487,11 @@
           ctx.font = "800 54px Vazirmatn, sans-serif";
           ctx.fillStyle = "#ffb703";
           ctx.fillText("🎯 نوبت توئه!", 540, 380);
-
+​
           ctx.font = "700 44px Vazirmatn, sans-serif";
           ctx.fillStyle = "#fffaf3";
           wrapCanvasText(ctx, data.cta, 880, 4).forEach((ln, i) => ctx.fillText(ln, 540, 540 + i * 78));
-
+​
           ctx.direction = "ltr";
           ctx.fillStyle = "#2ec4b6";
           ctx.beginPath();
@@ -1473,7 +1502,7 @@
           ctx.fillText("@english.ba.clip", 540, 1000);
         }
       }
-
+​
       function getCarouselData() {
         return {
           title: document.getElementById("c-title").value.trim(),
@@ -1485,14 +1514,14 @@
           cta: document.getElementById("c-cta").value.trim(),
         };
       }
-
+​
       function renderCarouselPreviews() {
         const data = getCarouselData();
         for (let i = 0; i < 5; i++) {
           renderCarouselSlide(document.getElementById(`cs-${i}`), i, data);
         }
       }
-
+​
       function downloadSingleSlide(idx) {
         const canvas = document.getElementById(`cs-${idx}`);
         const a = document.createElement("a");
@@ -1501,7 +1530,7 @@
         a.click();
         showToast(`اسلاید ${idx + 1} دانلود شد ✓`);
       }
-
+​
       async function downloadCarouselZip() {
         const btn = document.getElementById("btn-dl-carousel-zip");
         btn.disabled = true;
@@ -1532,7 +1561,7 @@
           btn.textContent = "📦 دانلود همه ۵ اسلاید (ZIP)";
         }
       }
-
+​
       function renderQueue() {
         const list = document.getElementById("queue-list");
         list.innerHTML = "";
@@ -1553,7 +1582,7 @@
           list.appendChild(div);
         });
       }
-
+​
       async function addQueueItem() {
         const title = document.getElementById("q-title").value.trim();
         const idiom = document.getElementById("q-idiom").value.trim();
@@ -1570,19 +1599,19 @@
         showToast("ایده به صف اضافه شد ✓");
         await loadData();
       }
-
+​
       async function deleteQueueItem(id) {
         await fetch(`/api/queue/${id}`, { method: "DELETE" });
         await loadData();
       }
-
+​
       function openSettings() {
         document.getElementById("settings-modal").classList.add("open");
       }
       function closeSettings() {
         document.getElementById("settings-modal").classList.remove("open");
       }
-
+​
       async function saveSettings() {
         const token = document.getElementById("s-token").value;
         const chat = document.getElementById("s-chat").value;
@@ -1599,7 +1628,7 @@
         closeSettings();
         await loadData();
       }
-
+​
       async function testTelegram() {
         const token = document.getElementById("s-token").value;
         if (token.trim()) {
@@ -1618,7 +1647,7 @@
           showToast(err.message, true);
         }
       }
-
+​
       loadData();
     </script>
   </body>
